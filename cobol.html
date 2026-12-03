@@ -399,7 +399,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakart
 :root{--bg:var(--bg-primary);--surface:var(--bg-surface);--subtle:var(--bg-subtle);--text:var(--text-primary);--muted:var(--text-secondary);--border:var(--border-subtle);--accent:var(--accent-primary);--soft:var(--accent-soft);--warm:var(--accent-warm);--warmbg:var(--accent-warm-bg);--code:var(--code-bg);--shadow:0 6px 28px rgba(35,45,40,.06)}
 html[data-theme="sepia"]{--reading-size:16.5px} html[data-theme="nord"]{--reading-size:16.5px}
 body{overflow-x:hidden}
-.cobol-main{max-width:980px;margin:0 auto}
+.cobol-main{width:100%;max-width:820px;margin:0 auto}
 .cobol-page{min-width:0}
 .cobol-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0 .2rem}
 .cobol-tabs::-webkit-scrollbar{display:none}
@@ -443,7 +443,7 @@ body{overflow-x:hidden}
 .settings label{display:block;color:var(--text-secondary);font-size:.62rem;margin:.6rem 0 .25rem}.settings select{width:100%;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:.45rem;border-radius:.6rem}
 .hidden{display:none!important}
 .cobol-bottom{display:none}
-@media(max-width:767px){.module-grid{grid-template-columns:1fr}.cobol-card{padding:.9rem}.cobol-section-head{align-items:flex-start}.cobol-bottom{display:block}.cobol-main{width:100%}}
+@media(max-width:767px){.module-grid{grid-template-columns:1fr}.cobol-card{padding:1.25rem}.cobol-section-head{align-items:flex-start}.cobol-bottom{display:block}.cobol-main{width:100%}}
 </style>
 </head>
 <body class="bg-paper-bg text-paper-text min-h-screen pb-28 md:pb-16 selection:bg-emerald-200/60">
@@ -451,16 +451,29 @@ body{overflow-x:hidden}
 <div class="app-header-inner mx-auto px-4 sm:px-6 py-3">
 <div class="flex items-center justify-between gap-3">
 <div class="flex items-center gap-3 min-w-0">
-<div class="w-9 h-9 rounded-2xl flex items-center justify-center font-mono font-semibold text-sm shrink-0" style="background-color:var(--accent-soft);color:var(--accent-primary);">COB</div>
-<div class="truncate"><div class="flex items-center gap-2.5"><h1 class="font-heading font-bold text-base sm:text-lg tracking-tight truncate">COBOL Mastery</h1><span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color:var(--accent-soft);color:var(--accent-primary);">Calm Editorial Edition</span></div><p class="text-xs text-paper-muted hidden sm:block">Focused COBOL revision for mainframe interviews & production support</p></div>
+<div class="w-9 h-9 rounded-2xl flex items-center justify-center font-mono font-semibold text-sm shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">COB</div>
+<div class="truncate">
+<div class="flex items-center gap-2.5">
+<h1 class="font-heading font-bold text-base sm:text-lg tracking-tight truncate">COBOL Mastery</h1>
+<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color: var(--accent-soft); color: var(--accent-primary);">Calm Editorial Edition</span>
+</div>
+<p class="text-xs text-paper-muted hidden sm:block">Focused revision for mainframe interviews & production support</p>
+</div>
 </div>
 <div class="flex items-center gap-2 shrink-0">
-<a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-paper-border bg-paper-subtle text-paper-text hover:opacity-80 transition text-[11px] font-bold" title="Switch to JCL review">JCL <span aria-hidden="true">→</span></a>
-<button aria-label="Toggle Global Search" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="searchBtn" title="Search COBOL topics"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-<button aria-label="Reading & Theme Settings" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="settingsBtn" title="Reading & Theme Settings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317a1.724 1.724 0 0 1 2.573 1.066 1.724 1.724 0 0 1 2.37 2.37 1.724 1.724 0 0 1 1.066 2.573 1.724 1.724 0 0 1 0 2.37 1.724 1.724 0 0 1-2.37 1.066 1.724 1.724 0 0 1-1.066 2.573 1.724 1.724 0 0 1-2.37 0 1.724 1.724 0 0 1-1.066-2.573 1.724 1.724 0 0 1 0-2.37 1.724 1.724 0 0 1 1.066-2.573z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path></svg></button>
-</div></div></div></header>
+<a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-paper-border bg-paper-subtle text-paper-text hover:opacity-80 transition text-[11px] font-bold shrink-0" title="Switch to JCL review">JCL <span aria-hidden="true">→</span></a>
+<button aria-label="Toggle Global Search" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="searchBtn" title="Search COBOL topics">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button aria-expanded="false" aria-label="Reading & Theme Settings" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="settingsBtn" title="Reading & Theme Settings">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066 1.724 1.724 0 002.37 2.37 1.724 1.724 0 001.065 2.572 1.724 1.724 0 01-1.066 2.573 1.724 1.724 0 00-1.066 2.573 1.724 1.724 0 000 3.35 1.724 1.724 0 01-1.066 2.573 1.724 1.724 0 00-2.573 1.066 1.724 1.724 0 01-2.37-2.37 1.724 1.724 0 00-1.066-2.573 1.724 1.724 0 010-2.37 1.724 1.724 0 001.066-2.573 1.724 1.724 0 012.573-1.066 1.724 1.724 0 002.37 2.37 1.724 1.724 0 001.066-2.573z"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</header>
 <div id="settings" class="settings hidden"><b style="font-size:13px">Reading settings</b><label>Theme</label><select id="theme"><option value="sage">🌿 Sage</option><option value="sepia">📖 Sepia</option><option value="nord">🌙 Nord Dusk</option></select><label>Font</label><select id="font"><option value="sans">Jakarta Sans</option><option value="serif">Literata</option><option value="lexend">Lexend</option></select></div>
-<main class="editorial-stream px-4 sm:px-6 pt-5 space-y-6 cobol-main">
+<main class="editorial-stream px-4 sm:px-6 pt-5 space-y-6">
 <div class="cobol-tabs" role="tablist" aria-label="COBOL sections">
 <button class="tab active" data-tab="notes">Notes</button><button class="tab" data-tab="practice">Practice</button><button class="tab" data-tab="scenarios">Production</button><button class="tab" data-tab="diagnostics">Diagnostics</button>
 </div>
