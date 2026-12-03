@@ -418,6 +418,8 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakart
 .cobol-table th,.cobol-table td{padding:.65rem;border-bottom:1px solid var(--border-subtle);text-align:left;vertical-align:top}
 .cobol-table th{font-size:.62rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;background:var(--bg-subtle)}
 @media(max-width:767px){.cobol-note-body{padding:.9rem .85rem 1rem}.cobol-note-body p,.cobol-note-body li{font-size:.78rem}.cobol-module-summary h3{font-size:.92rem}}
+
+#modules .code{margin:0;padding:.8rem;background:var(--code-bg);border:1px solid var(--border-subtle);border-radius:12px;overflow-x:auto}#modules .code .label{font-size:.65rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem}#modules .code pre{margin:0;font-size:.72rem;line-height:1.65;white-space:pre;overflow-x:auto}#modules .callout{margin:0;padding:.75rem .9rem;background:var(--accent-warm-bg);border-left:3px solid var(--accent-warm);border-radius:0 .75rem .75rem 0;font-size:.75rem;line-height:1.6}#modules .note p,#modules .note li{font-size:.8125rem;line-height:1.7}
 </style>
 </head>
 <body class="bg-paper-bg text-paper-text min-h-screen pb-28 md:pb-16 selection:bg-emerald-200/60">
@@ -445,7 +447,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakart
 </div>
 </div>
 </div>
-</header>
+</header><div class="hidden pt-3 pb-1 mx-auto px-4 sm:px-6" id="searchBox"><div class="editorial-stream"><div class="relative"><input class="w-full pl-9 pr-20 py-2.5 rounded-2xl bg-paper-surface border border-paper-border text-sm focus:outline-none" id="globalSearch" placeholder="Search COBOL keyword, Abend, DB2, CICS..." type="text"/><button class="absolute right-2.5 top-2 px-2.5 py-1 text-xs rounded-full bg-paper-subtle text-paper-muted cursor-pointer" id="clearGlobalSearch">Clear</button></div></div></div>
 <div id="settings" class="settings hidden"><b style="font-size:13px">Reading settings</b><label>Theme</label><select id="theme"><option value="sage">🌿 Sage</option><option value="sepia">📖 Sepia</option><option value="nord">🌙 Nord Dusk</option></select><label>Font</label><select id="font"><option value="sans">Jakarta Sans</option><option value="serif">Literata</option><option value="lexend">Lexend</option></select></div>
 <main class="editorial-stream px-4 sm:px-6 pt-5 space-y-6">
 <section class="study-module space-y-5" id="module-notes">
@@ -459,7 +461,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakart
 <button class="note-cat-btn inline-flex items-center justify-center min-h-9 px-4 py-2 rounded-full text-xs font-medium bg-paper-subtle text-paper-muted whitespace-nowrap cursor-pointer" data-filter="core">Core</button>
 <button class="note-cat-btn inline-flex items-center justify-center min-h-9 px-4 py-2 rounded-full text-xs font-medium bg-paper-subtle text-paper-muted whitespace-nowrap cursor-pointer" data-filter="advanced">Advanced</button>
 </div></div>
-<div id="modules"></div>
+<div id="modules" class="space-y-5"></div>
 </section>
 <section class="study-module hidden space-y-5" id="module-practice"><div class="bg-paper-surface border border-paper-border rounded-3xl p-5 sm:p-6 space-y-5">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h2 class="font-heading font-bold text-lg sm:text-xl">Practice</h2><p cla<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-surface/95 backdrop-blur-md border-t border-paper-border shadow-lg">
@@ -562,34 +564,59 @@ document.querySelectorAll('.mobile-nav-btn').forEach(b=>b.onclick=()=>tab(b.data
 function renderModules(){
   $('modules').innerHTML=M.map((m,i)=>`<article class="note-chunk bg-paper-surface border border-paper-border rounded-2xl overflow-visible shadow-2xs" data-category="${i<6?'core':'advanced'}">
     <button class="w-full px-4 sm:px-6 py-4 flex items-center justify-between text-left bg-paper-subtle/60 hover:bg-paper-subtle transition cursor-pointer" data-module="${i}">
-      <div class="cobol-module-summary"><span class="module-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p></div></div>
-      <svg class="w-5 h-5 text-paper-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
-    </button><div class="cobol-note-body hidden" id="cobol-module-${i}"></div></article>`).join('');
+      <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">${String(i+1).padStart(2,'0')}</span><div><h3 class="font-heading font-bold text-base sm:text-lg">${esc(m[0])}</h3><p class="text-xs text-paper-muted">${esc(m[1])}</p></div></div>
+      <svg class="w-5 h-5 text-paper-muted transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+    </button><div class="p-4 sm:p-6 space-y-4 border-t border-paper-border text-sm hidden" id="cobol-module-${i}"></div></article>`).join('');
   document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>toggleModule(+b.dataset.module));
   filterModules('ALL');
 }
 function toggleModule(i){
   const body=$('cobol-module-'+i); const open=!body.classList.contains('hidden');
   document.querySelectorAll('.cobol-note-body').forEach(x=>x.classList.add('hidden'));
-  if(!open){body.innerHTML=N[i][1]+`<details class="senior-notes"><summary><span>★ Senior checklist</span><span class="text-[10px] font-medium opacity-70">Production habit</span></summary><div class="senior-notes-content"><ul class="text-xs sm:text-sm list-disc pl-5 space-y-1"><li>Verify the exact deployed artifact and build chain.</li><li>Validate interface/copybook contracts before changing logic.</li><li>Preserve dump, offset, input and listing evidence during incidents.</li><li>Test boundary, invalid-data and restart paths.</li></ul></div></details>`;body.classList.remove('hidden');}
+  if(!open){body.innerHTML=N[i][1]+`<details class="senior-notes"><summary><span>★ Senior checklist</span><span class="text-[10px] font-medium opacity-70">Production habit</span></summary><div class="senior-notes-content"><p class="text-xs sm:text-sm">Verify the exact deployed artifact, interface/copybook contract, dump/offset evidence and boundary/restart cases before changing production logic.</p></div></details>`;body.classList.remove('hidden');}
 }
 function filterModules(cat){
   document.querySelectorAll('#moduleFilters [data-filter]').forEach(b=>{const active=b.dataset.filter===cat;b.style.backgroundColor=active?'var(--accent-primary)':'';b.style.color=active?'#fff':''});
   document.querySelectorAll('#modules .note-chunk').forEach(el=>el.classList.toggle('hidden',cat!=='ALL'&&el.dataset.category!==cat));
 }
 function renderNote(){}
-function renderFC(){const c=FC[fc];$('flashPanel').innerHTML=`<div class="flash"><div><span class="pill">${c[0]}</span><span style="font-size:10px;color:var(--muted)"> · Card ${fc+1} of ${FC.length}</span><div class="question">${esc(c[1])}</div>${flip?`<div class="answer"><b>Answer</b><br>${esc(c[2])}<div style="margin-top:8px;color:var(--warm)"><b>💡 Memory hook:</b> ${esc(c[3])}</div></div>`:'<div style="color:var(--muted);font-size:12px">Think first, then reveal.</div>'}</div></div><div class="btns"><button class="btn" id="prev">← Previous</button><button class="btn primary" id="reveal">${flip?'Hide answer':'Reveal answer'}</button><button class="btn" id="next">Next →</button></div><div class="btns" style="margin-top:7px"><button class="btn warm" id="again">Needs review</button><button class="btn" id="master">✓ Mastered</button></div>`;$('reveal').onclick=()=>{flip=!flip;renderFC()};$('prev').onclick=()=>{fc=(fc-1+FC.length)%FC.length;flip=false;renderFC()};$('next').onclick=()=>{fc=(fc+1)%FC.length;flip=false;renderFC()};$('again').onclick=$('next').onclick;$('master').onclick=$('next').onclick}
-function renderMCQ(){const q=Q[qi];$('mcqPanel').innerHTML=`<div class="mcq"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>Question ${qi+1} of ${Q.length}</span><b>Score ${score}</b></div><div class="progress" style="margin:6px 0 14px"><i style="width:${((qi+1)/Q.length)*100}%"></i></div><h3 style="font-size:16px">${esc(q[0])}</h3><div id="opts">${q[1].map((o,i)=>`<button class="option" data-i="${i}"><span class="choice">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="exp" class="explain hidden"></div><div class="btns" style="margin-top:13px"><button class="btn primary" id="nextq" disabled>Next question →</button></div></div>`;document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const i=+b.dataset.i;document.querySelectorAll('.option').forEach(x=>x.disabled=true);if(i===q[2]){b.classList.add('correct');score++}else{b.classList.add('wrong');document.querySelector('.option[data-i="'+q[2]+'"]').classList.add('correct')}$('exp').classList.remove('hidden');$('exp').innerHTML='<b>Explanation:</b> '+esc(q[3]);$('nextq').disabled=false});$('nextq').onclick=()=>{qi=(qi+1)%Q.length;answered=false;renderMCQ()}}
+function renderFC(){
+  const c=FC[fc];
+  $('flashPanel').innerHTML=`<div class="bg-paper-subtle border border-paper-border rounded-2xl p-5 sm:p-6 space-y-5">
+    <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold uppercase tracking-wider" style="color:var(--accent-primary)">${c[0]}</span><span class="text-xs text-paper-muted">Card ${fc+1} of ${FC.length}</span></div>
+    <div class="text-center py-6"><h3 class="font-heading font-bold text-lg sm:text-xl max-w-2xl mx-auto">${esc(c[1])}</h3>${flip?`<div class="mt-5 p-4 rounded-2xl bg-paper-surface border border-paper-border text-left text-xs sm:text-sm"><strong>Answer</strong><p class="mt-2">${esc(c[2])}</p><p class="mt-3" style="color:var(--accent-warm)"><strong>💡 Memory hook:</strong> ${esc(c[3])}</p></div>`:`<p class="text-xs text-paper-muted mt-3">Think first, then reveal.</p>`}</div>
+    <div class="flex flex-wrap justify-center gap-2"><button class="px-4 py-2 rounded-full text-xs font-semibold border border-paper-border bg-paper-surface cursor-pointer" id="prev">← Previous</button><button class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer" id="reveal" style="background-color:var(--accent-primary);color:#fff">${flip?'Hide answer':'Reveal answer'}</button><button class="px-4 py-2 rounded-full text-xs font-semibold border border-paper-border bg-paper-surface cursor-pointer" id="next">Next →</button></div>
+    <div class="flex flex-wrap justify-center gap-2"><button class="px-4 py-2 rounded-full text-xs font-semibold border border-paper-border bg-paper-subtle cursor-pointer" id="again">Needs review</button><button class="px-4 py-2 rounded-full text-xs font-semibold border border-paper-border bg-paper-subtle cursor-pointer" id="master">✓ Mastered</button></div>
+  </div>`;
+  $('reveal').onclick=()=>{flip=!flip;renderFC()};$('prev').onclick=()=>{fc=(fc-1+FC.length)%FC.length;flip=false;renderFC()};$('next').onclick=()=>{fc=(fc+1)%FC.length;flip=false;renderFC()};$('again').onclick=$('next').onclick;$('master').onclick=$('next').onclick;
+}
+function renderMCQ(){
+  const q=Q[qi];
+  $('mcqPanel').innerHTML=`<div class="bg-paper-subtle border border-paper-border rounded-2xl p-5 sm:p-6 space-y-4">
+    <div class="flex items-center justify-between text-xs text-paper-muted"><span>Question ${qi+1} of ${Q.length}</span><b>Score ${score}</b></div>
+    <div class="h-1.5 rounded-full bg-paper-surface overflow-hidden"><div style="height:100%;width:${((qi+1)/Q.length)*100}%;background:var(--accent-primary)"></div></div>
+    <h3 class="font-heading font-bold text-base sm:text-lg">${esc(q[0])}</h3>
+    <div id="opts">${q[1].map((o,i)=>`<button class="cobol-option" data-i="${i}"><span class="choice">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div id="exp" class="hidden p-3.5 rounded-2xl bg-paper-surface border border-paper-border text-xs sm:text-sm"><b>Explanation:</b> </div>
+    <div class="flex justify-center"><button class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer" id="nextq" disabled style="background-color:var(--accent-primary);color:#fff;opacity:.45">Next question →</button></div>
+  </div>`;
+  document.querySelectorAll('.cobol-option').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const i=+b.dataset.i;document.querySelectorAll('.cobol-option').forEach(x=>x.disabled=true);if(i===q[2]){b.classList.add('correct');score++}else{b.classList.add('wrong');document.querySelector('.cobol-option[data-i="'+q[2]+'"]').classList.add('correct')}$("exp").classList.remove('hidden');$("exp").innerHTML='<b>Explanation:</b> '+esc(q[3]);$("nextq").disabled=false;$("nextq").style.opacity='1'});
+  $("nextq").onclick=()=>{qi=(qi+1)%Q.length;answered=false;renderMCQ()};
+}
 $('flashMode').onclick=function(){this.classList.add('active');$('mcqMode').classList.remove('active');$('flashPanel').classList.remove('hidden');$('mcqPanel').classList.add('hidden')};
 $('mcqMode').onclick=function(){this.classList.add('active');$('flashMode').classList.remove('active');$('flashPanel').classList.add('hidden');$('mcqPanel').classList.remove('hidden');renderMCQ()};
-function renderScenarios(q=''){q=q.toLowerCase();$('scenarioList').innerHTML=S.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`<article class="scenario"><span class="pill">CASE ${i+1}</span><h3>${esc(x[0])}</h3><p><b>Prompt:</b> ${esc(x[1])}</p><details><summary class="btn">Reveal diagnosis path</summary><div class="callout">${esc(x[2])}</div></details></article>`).join('')||'<p style="color:var(--muted)">No matching cases.</p>'}
+function renderScenarios(q=''){q=q.toLowerCase();$('scenarioList').innerHTML=S.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`<article class="bg-paper-surface border border-paper-border rounded-3xl p-5 sm:p-6 space-y-4">
+<div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold uppercase tracking-wider" style="color:var(--accent-primary)">Case ${String(i+1).padStart(2,'0')}</span><span class="vr-syntax">Production</span></div>
+<h3 class="font-heading font-bold text-base sm:text-lg">${esc(x[0])}</h3><div class="vr-anchor p-3.5 text-xs sm:text-sm"><strong>Prompt:</strong> ${esc(x[1])}</div>
+<details><summary class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer inline-flex" style="background-color:var(--accent-primary);color:#fff">Reveal diagnosis path</summary><div class="pt-3 border-t border-paper-border mt-3 text-xs sm:text-sm">${esc(x[2])}</div></details></article>`).join('')||'<p class="text-xs text-paper-muted">No matching cases.</p>')}
 function renderDiag(q=''){q=q.toLowerCase();$('diagBody').innerHTML=D.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><code>${esc(x[0])}</code></td><td><b>${esc(x[1])}</b></td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}
 $('scenarioSearch').oninput=e=>renderScenarios(e.target.value);$('diagSearch').oninput=e=>renderDiag(e.target.value);
 document.querySelectorAll('#moduleFilters [data-filter]').forEach(b=>b.onclick=()=>filterModules(b.dataset.filter));
 $('expandAllBtn').onclick=()=>document.querySelectorAll('.cobol-note-body').forEach((b,i)=>{b.innerHTML=N[i][1];b.classList.remove('hidden')});
 $('collapseAllBtn').onclick=()=>document.querySelectorAll('.cobol-note-body').forEach(b=>b.classList.add('hidden'));
 $('searchBtn').onclick=()=>{$('searchBox').classList.toggle('hidden');if(!$('searchBox').classList.contains('hidden'))$('globalSearch').focus()};
-$('globalSearch').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.module').forEach(b=>b.classList.toggle('hidden',q&&!b.textContent.toLowerCase().includes(q)));renderScenarios(q);renderDiag(q)};
+$('globalSearch').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#modules .note-chunk').forEach(b=>b.classList.toggle('hidden',q&&!b.textContent.toLowerCase().includes(q)));renderScenarios(q);renderDiag(q)};
+$('clearGlobalSearch').onclick=()=>{$('globalSearch').value='';document.querySelectorAll('#modules .note-chunk').forEach(b=>b.classList.remove('hidden'));renderScenarios();renderDiag()};
 $('settingsBtn').onclick=()=>{$('settings').classList.toggle('hidden')};$('theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem('cobol-theme',e.target.value)};$('font').onchange=e=>{document.documentElement.dataset.font=e.target.value;localStorage.setItem('cobol-font',e.target.value)};
 try{const t=localStorage.getItem('cobol-theme'),f=localStorage.getItem('cobol-font');if(t){document.documentElement.dataset.theme=t;$('theme').value=t}if(f){document.documentElement.dataset.font=f;$('font').value=f}}catch(e){}
 renderModules();renderNote();renderFC();renderMCQ();renderScenarios();renderDiag();
