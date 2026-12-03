@@ -1,36 +1,476 @@
 <!doctype html>
-<html lang="en" data-theme="sage" data-font="sans">
+<html class="scroll-smooth" data-font="sans" data-theme="sage" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
-<meta name="theme-color" content="#3B6E5C">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="COBOL Mastery" name="apple-mobile-web-app-title"/>
+<meta content="COBOL Mastery" name="application-name"/>
+<meta content="#F6F5F0" id="metaThemeColor" name="theme-color"/>
 <title>COBOL Mastery | Mainframe Study App</title>
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lexend:wght@300;400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="./icon.svg" rel="icon" type="image/svg+xml"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lexend:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','-apple-system','sans-serif'],serif:['"Literata"','Georgia','serif'],lexend:['"Lexend"','system-ui','sans-serif'],display:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"Fira Code"','monospace']},colors:{paper:{bg:'var(--bg-primary)',surface:'var(--bg-surface)',subtle:'var(--bg-subtle)',border:'var(--border-subtle)',text:'var(--text-primary)',muted:'var(--text-secondary)'}}}}};
+</script>
 <style>
-:root{--bg:#f6f5f0;--surface:#fcfbf9;--subtle:#efebe5;--text:#2b302c;--muted:#5c645e;--border:#e3e0d9;--accent:#3b6e5c;--soft:#e6f0ec;--warm:#8c5e3c;--warmbg:#f7efe8;--code:#1e222a;--shadow:0 6px 28px rgba(35,45,40,.06)}
-html[data-theme=sepia]{--bg:#f3ead8;--surface:#faf5eb;--subtle:#eae0cc;--text:#382e24;--muted:#6e5d4f;--border:#e2d5c1;--accent:#7c4d2b;--soft:#efe3d2;--warm:#8c5230;--warmbg:#f4e8d8}
-html[data-theme=nord]{--bg:#1e222a;--surface:#262b35;--subtle:#1a1e25;--text:#dee3ea;--muted:#9aa5b5;--border:#333a47;--accent:#88c0d0;--soft:rgba(136,192,208,.14);--warm:#ebcb8b;--warmbg:rgba(235,203,139,.12);--code:#181b22}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:5.5rem;-webkit-tap-highlight-color:transparent}html[data-font=serif] body{font-family:Literata,Georgia,serif}html[data-font=lexend] body{font-family:Lexend,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}code,pre{font-family:'Fira Code',monospace}h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.35;letter-spacing:-.025em}.wrap{max-width:1160px;margin:auto;padding:0 16px}.stream{max-width:900px;margin:auto}.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.header-inner{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center}.mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 13px 'Fira Code'}.brand b{display:block;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px}.actions{display:flex;gap:7px}.icon{width:38px;height:38px;border:1px solid var(--border);background:var(--surface);border-radius:11px;color:var(--text)}.hero{padding:38px 0 20px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}.hero h1{font-size:clamp(2rem,6vw,3.55rem);margin:7px 0}.hero p{max-width:780px;color:var(--muted);margin:0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px}.kpi strong{display:block;font-size:19px}.kpi span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 14px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800}.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-head h2{margin:0;font-size:1.15rem}.section-head p{margin:0;color:var(--muted);font-size:11px}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.module{min-height:88px;border:1px solid var(--border);background:var(--surface);border-radius:15px;padding:12px;text-align:left;color:var(--text)}.module.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 12%,transparent)}.module .num{font:700 10px 'Fira Code';color:var(--accent)}.module b{display:block;font-size:13px;margin-top:3px}.module small{color:var(--muted);font-size:10px}.note{margin-top:18px}.note h3{font-size:1.05rem;margin:0 0 8px}.note p,.note li{font-size:13px}.note ul{padding-left:20px}.callout{background:var(--warmbg);border-left:3px solid var(--warm);padding:11px 13px;border-radius:0 12px 12px 0;font-size:12px;margin:12px 0}.code{background:var(--code);color:#dfe5ec;border-radius:14px;overflow:auto;margin:12px 0}.code .label{padding:7px 11px;border-bottom:1px solid #353b46;color:#9aa5b5;font:600 10px 'Fira Code';text-transform:uppercase}.code pre{margin:0;padding:12px;font-size:11px;line-height:1.7}.pill{display:inline-flex;background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 8px;font:700 10px 'Fira Code'}.practicebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.seg{display:flex;gap:4px;background:var(--subtle);padding:4px;border-radius:12px}.seg button{border:0;background:transparent;color:var(--muted);padding:7px 11px;border-radius:9px;font-size:11px;font-weight:800}.seg .active{background:var(--surface);color:var(--accent);box-shadow:0 1px 5px rgba(0,0,0,.06)}.flash{min-height:285px;display:grid;place-items:center;text-align:center;padding:25px 8px}.question{font-size:clamp(1.1rem,3vw,1.55rem);font-weight:800;max-width:720px;margin:15px auto}.answer{max-width:760px;text-align:left;background:var(--subtle);padding:15px;border-radius:15px;font-size:13px}.btns{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:11px;font-size:11px;font-weight:800}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.warm{background:var(--warmbg);color:var(--warm)}.progress{height:7px;background:var(--subtle);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent)}.mcq{padding:14px 0}.option{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;align-items:center;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:12px;border-radius:13px;margin:7px 0;font-size:13px}.choice{width:27px;height:27px;border-radius:50%;background:var(--subtle);display:grid;place-items:center;font:700 11px 'Fira Code'}.option.correct{background:#d9f3e6!important;border-color:#79c9a7!important;color:#245c4b}.option.wrong{background:#f9dfdf!important;border-color:#e5a1a1!important;color:#7d3434}.explain{background:var(--soft);padding:12px;border-radius:13px;font-size:12px;margin-top:10px}.scenario{border-top:1px solid var(--border);padding:16px 0}.scenario:first-child{border-top:0}.scenario h3{font-size:14px;margin:5px 0}.scenario p{font-size:12px;color:var(--muted)}details summary{cursor:pointer}.search{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 13px;border-radius:12px;outline:none}.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}.diag{overflow:auto}.diag table{width:100%;min-width:680px;border-collapse:collapse;font-size:11px}.diag th,.diag td{border-bottom:1px solid var(--border);padding:9px;text-align:left;vertical-align:top}.diag th{font-size:9px;color:var(--muted);text-transform:uppercase}.settings{position:fixed;right:14px;top:60px;z-index:80;width:245px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 15px 45px rgba(0,0,0,.18)}.settings label{display:block;color:var(--muted);font-size:10px;margin:9px 0 4px}.settings select{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px;border-radius:9px}.hidden{display:none!important}.bottom{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;width:min(620px,calc(100% - 20px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:18px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 10px 35px rgba(0,0,0,.13)}.bottom button{border:0;background:transparent;color:var(--muted);padding:7px 4px;border-radius:12px;font-size:9px;font-weight:800}.bottom button.active{background:var(--soft);color:var(--accent)}.footer{text-align:center;color:var(--muted);font-size:10px;padding:28px 0 15px}@media(max-width:680px){.wrap{padding:0 12px}.hero{padding-top:28px}.kpis{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:1fr}.card{padding:14px}.header-inner{height:60px}.brand small{display:none}.hero p{font-size:13px}.bottom{bottom:8px}.question{font-size:1.1rem}.note p,.note li{font-size:12.5px}}
+    /* PROFESSIONAL STUDY-APP LAYOUT */
+    /* PRACTICE MODE — custom touch dropdown, no native/system control */
+    .practice-mode-switch{position:relative;width:100%;z-index:20}
+    .practice-mode-bar{min-height:4.25rem}
+    .practice-mode-trigger{font-family:"Plus Jakarta Sans",system-ui,sans-serif;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+    .practice-mode-trigger:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+    .practice-mode-trigger[aria-expanded="true"]{border-color:var(--accent-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-primary) 14%,transparent)}
+    .practice-mode-option{width:100%;display:flex;align-items:center;gap:.7rem;min-height:3rem;padding:.7rem .8rem;border:0;border-radius:.75rem;background:transparent;color:var(--text-primary);font:600 .88rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+    .practice-mode-option:hover,.practice-mode-option:focus-visible{background:var(--bg-subtle);outline:none}
+    .practice-mode-option.active{background:var(--accent-soft);color:var(--accent-primary)}
+    .practice-mode-option-icon{width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;border-radius:.5rem;background:var(--bg-surface);border:1px solid var(--border-subtle);flex:none}
+    @media(max-width:640px){
+      .practice-mode-bar{min-height:4rem;padding:.7rem .8rem}
+      .practice-mode-trigger{min-width:9rem;max-width:62%;min-height:2.75rem;padding:.55rem .75rem}
+      #practiceModeMenu{right:0;width:min(17rem,calc(100vw - 2rem))}
+    }
+
+    .mcq-option{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;column-gap:.75rem;min-height:3.25rem;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease}
+    .mcq-option .mcq-choice-label{width:2rem!important;height:2rem!important;min-width:2rem!important;margin:0!important;align-self:center}
+    .mcq-option{overflow-wrap:anywhere}
+    @media(max-width:420px){.mcq-option{grid-template-columns:1.9rem minmax(0,1fr);column-gap:.65rem}.mcq-option .mcq-choice-label{width:1.9rem!important;height:1.9rem!important;min-width:1.9rem!important}}
+    .mcq-option.mcq-correct,.mcq-option[data-state="correct"]{background:#d9f3e6!important;border:2px solid #79c9a7!important;color:#245c4b!important;box-shadow:0 0 0 3px rgba(121,201,167,.16)!important}
+    .mcq-option.mcq-wrong,.mcq-option[data-state="wrong"]{background:#f9dfdf!important;border:2px solid #e5a1a1!important;color:#7d3434!important;box-shadow:0 0 0 3px rgba(229,161,161,.14)!important}
+    .mcq-option.mcq-correct .mcq-choice-label,.mcq-option[data-state="correct"] .mcq-choice-label{background:#b9e6d1!important;border:1px solid #79c9a7!important;color:#245c4b!important}
+    .mcq-option.mcq-wrong .mcq-choice-label,.mcq-option[data-state="wrong"] .mcq-choice-label{background:#f2c5c5!important;border:1px solid #e5a1a1!important;color:#7d3434!important}
+    .mcq-option.mcq-correct::after,.mcq-option[data-state="correct"]::after{content:"✓ Correct";position:absolute;right:.7rem;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:800;letter-spacing:.01em}
+    .mcq-option.mcq-wrong::after,.mcq-option[data-state="wrong"]::after{content:"✕ Your answer";position:absolute;right:.7rem;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:800;letter-spacing:.01em}
+    .mcq-option:disabled{cursor:default;opacity:1}
+    @media(max-width:640px){.mcq-option{padding-right:5.8rem!important}}
+
+    .mcq-option.mcq-correct{background:#d9f3e6!important;border-color:#79c9a7!important;color:#245c4b!important;box-shadow:0 0 0 2px rgba(121,201,167,.18)}
+    .mcq-option.mcq-wrong{background:#f9dfdf!important;border-color:#e5a1a1!important;color:#7d3434!important;box-shadow:0 0 0 2px rgba(229,161,161,.16)}
+    .mcq-option.mcq-correct .mcq-choice-label{background:#b9e6d1!important;border-color:#79c9a7!important;color:#245c4b!important}
+    .mcq-option.mcq-wrong .mcq-choice-label{background:#f2c5c5!important;border-color:#e5a1a1!important;color:#7d3434!important}
+    .mcq-option.mcq-correct::after{content:"✓";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-weight:800}
+    .mcq-option.mcq-wrong::after{content:"×";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-weight:800}
+    @media(max-width:640px){
+      .practice-mode-switch{position:static;margin-bottom:.25rem}
+      #module-mock{font-size:13px}
+      #module-mock .cases-mock-block{margin-top:0}
+    }
+
+
+    /* 5-Q MOCK — COMPACT SENIOR PANEL LAYOUT */
+    #module-mock{font-size:14px}
+    #module-mock > .bg-paper-surface.border.rounded-3xl{
+      background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+    }
+    #module-mock > .bg-paper-surface.border.rounded-3xl > div:first-child{
+      margin-bottom:.5rem;
+    }
+    #module-mock > .bg-paper-surface.border.rounded-3xl h2{
+      font-size:1.35rem!important;line-height:1.35!important;margin-top:.25rem;
+    }
+    #module-mock > .bg-paper-surface.border.rounded-3xl p{
+      font-size:.82rem!important;line-height:1.6!important;max-width:52rem;
+    }
+    #module-mock > .space-y-5{display:block}
+    #module-mock > .space-y-5 > article{
+      background:var(--bg-surface)!important;
+      border:0!important;
+      border-top:1px solid var(--border-subtle)!important;
+      border-radius:0!important;
+      padding:1.05rem .15rem 1.15rem!important;
+      box-shadow:none!important;
+      margin:0!important;
+    }
+    #module-mock > .space-y-5 > article:first-child{border-top:1px solid var(--border-subtle)}
+    #module-mock > .space-y-5 > article > .flex.items-center.justify-between{
+      margin-bottom:.35rem;
+    }
+    #module-mock > .space-y-5 > article > .flex.items-center.justify-between > span:first-child{
+      font-size:.68rem!important;letter-spacing:.075em;line-height:1.35;font-weight:700;
+    }
+    #module-mock > .space-y-5 > article > .flex.items-center.justify-between > span:last-child{
+      font-size:.68rem!important;line-height:1.3;
+    }
+    #module-mock > .space-y-5 > article h3{
+      font-size:1rem!important;line-height:1.55!important;font-weight:650!important;margin:0!important;
+    }
+    #module-mock > .space-y-5 > article .vr-anchor{
+      margin:.7rem 0!important;padding:.55rem .7rem!important;
+      background:transparent!important;border-left:2px solid var(--accent-warm)!important;
+      border-radius:0!important;font-size:.74rem!important;line-height:1.55!important;
+    }
+    #module-mock > .space-y-5 > article textarea{
+      min-height:38px!important;height:38px!important;resize:vertical;
+      padding:.55rem .7rem!important;border-radius:10px!important;
+      font-size:.72rem!important;line-height:1.4!important;
+      margin:.25rem 0 .45rem!important;
+    }
+    #module-mock > .space-y-5 > article > div > button,
+    #module-mock > .space-y-5 > article button[onclick*="toggleScenarioDetail"]{
+      font-size:.72rem!important;padding:.45rem .75rem!important;border-radius:999px!important;
+    }
+    #module-mock > .space-y-5 > article [id^="mock-ans-"]{
+      margin-top:.7rem!important;padding-top:.7rem!important;
+      font-size:.76rem!important;line-height:1.6!important;
+    }
+    #module-mock > .space-y-5 > article [id^="mock-ans-"] p,
+    #module-mock > .space-y-5 > article [id^="mock-ans-"] li{
+      font-size:.76rem!important;line-height:1.6!important;
+    }
+    #module-mock .jcl-pre-wrapper{
+      padding:.75rem!important;border-radius:12px!important;margin-bottom:.65rem;
+    }
+    #module-mock pre{font-size:.68rem!important;line-height:1.6!important}
+    @media(max-width:767px){
+      #module-mock > .space-y-5 > article{padding:.9rem 0 1rem!important}
+      #module-mock > .space-y-5 > article h3{font-size:.92rem!important;line-height:1.55!important}
+      #module-mock > .space-y-5 > article > .flex.items-center.justify-between{align-items:flex-start}
+      #module-mock > .space-y-5 > article > .flex.items-center.justify-between > span:last-child{max-width:42%;text-align:right}
+    }
+
+    .note-cat-btn{line-height:1.2}.senior-notes{margin-top:0}.senior-notes summary{min-height:44px}
+    :root{--ui-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--reading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+    html[data-font="sans"]{--reading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif} html[data-font="serif"]{--reading-font:'Literata',Georgia,serif} html[data-font="lexend"]{--reading-font:'Lexend',system-ui,sans-serif}
+    body,button,input,select,textarea{font-family:var(--reading-font)} h1,h2,h3,h4,h5,h6,.font-heading{font-family:var(--ui-font)!important} code,pre,.jcl-code,.font-mono{font-family:'Fira Code',ui-monospace,SFMono-Regular,Menlo,monospace!important}
+    .app-header-inner{max-width:1180px}.editorial-stream{max-width:980px}.module-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.module-menu button{min-height:42px;text-align:left}
+    .senior-notes{margin-top:1rem;border:1px solid color-mix(in srgb,var(--accent-primary) 20%,var(--border-subtle));border-radius:16px;background:color-mix(in srgb,var(--accent-soft) 35%,var(--bg-surface));overflow:hidden}.senior-notes summary{cursor:pointer;list-style:none;padding:.8rem 1rem;font-weight:700;font-size:.78rem;color:var(--accent-primary);display:flex;align-items:center;justify-content:space-between;gap:.75rem}.senior-notes summary::-webkit-details-marker{display:none}.senior-notes summary:after{content:'+'}.senior-notes[open] summary:after{content:'−'}.senior-notes-content{padding:0 1rem 1rem}.note-chunk>button{min-height:68px}.search-status{border:1px solid var(--border-subtle);background:var(--bg-subtle);border-radius:14px;padding:.65rem .8rem}
+    @media(max-width:767px){.module-menu{grid-template-columns:1fr}.editorial-stream{padding-left:.9rem!important;padding-right:.9rem!important}.note-chunk>button{padding:.85rem 1rem!important}#settingsPopoverModal{width:min(24rem,calc(100vw - 1.5rem))!important;right:-.35rem;max-height:calc(100vh - 5rem);overflow-y:auto}}
+    /* =====================================================================
+       SCIENTIFICALLY CALMING PALETTE TOKENS (SAGE, KINDLE SEPIA, NORD DUSK)
+       ===================================================================== */
+    :root,
+    html[data-theme="sage"] {
+      --bg-primary: #F6F5F0;       /* Warm Oat / Alabaster - Zero Glare */
+      --bg-surface: #FCFBF9;       /* Soft Cream Editorial Surface */
+      --bg-subtle: #EFECE6;        /* Gentle Stone Tint */
+      --text-primary: #2B302C;     /* Deep Charcoal-Olive (Never Harsh Black) */
+      --text-secondary: #5C645E;   /* Muted Moss Gray */
+      --border-subtle: #E5E2DC;    /* Soft Stone Hairline */
+      --accent-primary: #3B6E5C;   /* Calming Eucalyptus Sage */
+      --accent-soft: #E6F0EC;      /* Sage Tint */
+      --accent-warm: #8C5E3C;      /* Terracotta Sand */
+      --accent-warm-bg: #F7EFE8;   /* Warm Sand Tint */
+      --code-bg: #EFECE6;          /* Soft Stone Code Surface */
+      --code-header: #E5E1D8;
+      --code-text: #28362E;
+      --reading-size: 16.5px;
+    }
+
+    html[data-theme="sepia"] {
+      --bg-primary: #F3EAD8;       /* Kindle Warm Parchment */
+      --bg-surface: #FAF5EB;       /* Soft Cream Book Page */
+      --bg-subtle: #EAE0CC;        /* Muted Parchment */
+      --text-primary: #382E24;     /* Warm Espresso Ink */
+      --text-secondary: #6E5D4F;   /* Soft Umber */
+      --border-subtle: #E2D5C1;    /* Bookbinding Border */
+      --accent-primary: #7C4D2B;   /* Sienna Accent */
+      --accent-soft: #EFE3D2;
+      --accent-warm: #8C5230;
+      --accent-warm-bg: #F4E8D8;
+      --code-bg: #EAE0CC;
+      --code-header: #DFD3BC;
+      --code-text: #382E24;
+    }
+
+    html[data-theme="nord"] {
+      --bg-primary: #1E222A;       /* Nord Polar Night (Soft Slate, Never Pitch Black) */
+      --bg-surface: #262B35;       /* Elevated Nord Slate */
+      --bg-subtle: #1A1E25;        /* Deep Calm Slate */
+      --text-primary: #DEE3EA;     /* Soft Snow Frost */
+      --text-secondary: #9AA5B5;   /* Muted Arctic Mist */
+      --border-subtle: #333A47;    /* Soft Slate Hairline */
+      --accent-primary: #88C0D0;   /* Calm Nord Frost */
+      --accent-soft: rgba(136, 192, 208, 0.14);
+      --accent-warm: #EBCB8B;      /* Nord Soft Amber */
+      --accent-warm-bg: rgba(235, 203, 139, 0.12);
+      --code-bg: #181B22;
+      --code-header: #14171D;
+      --code-text: #D8DEE9;
+    }
+
+    /* Typography Modes */
+    html[data-font="sans"] body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html[data-font="serif"] body {
+      font-family: 'Literata', Georgia, serif;
+    }
+    html[data-font="lexend"] body {
+      font-family: 'Lexend', -apple-system, sans-serif;
+      font-weight: 350;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: var(--reading-size);
+      line-height: 1.8;
+      letter-spacing: -0.008em;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    code, pre, .jcl-code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.86em;
+      line-height: 1.75;
+      font-variant-ligatures: none;
+    }
+
+    /* De-cluttered Single-Stream Editorial Layout Override */
+    .editorial-stream {
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Soften multi-column grids inside notes into breathable editorial flow */
+    #module-notes .note-chunk {
+      border-radius: 20px;
+      border-color: var(--border-subtle);
+      background-color: var(--bg-surface);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.025);
+    }
+
+    #module-notes .grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.15rem !important;
+    }
+    @media (min-width: 768px) {
+      #module-notes .grid.md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    /* Low-Noise Pastel Semantic Pills (Replacing harsh boxy badges) */
+    .vr-syntax {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-family: 'Fira Code', monospace;
+      font-weight: 500;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.82em;
+      display: inline-block;
+      line-height: 1.4;
+    }
+
+    .vr-abend {
+      background-color: rgba(190, 75, 75, 0.11);
+      color: #B84242;
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.82em;
+      display: inline-block;
+      line-height: 1.4;
+    }
+    html[data-theme="nord"] .vr-abend {
+      background-color: rgba(191, 97, 106, 0.2);
+      color: #E899A0;
+    }
+
+    .vr-util {
+      background-color: rgba(59, 110, 92, 0.12);
+      color: #2E6450;
+      font-family: 'Fira Code', monospace;
+      font-weight: 500;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.82em;
+      display: inline-block;
+      line-height: 1.4;
+    }
+    html[data-theme="nord"] .vr-util {
+      background-color: rgba(163, 190, 140, 0.18);
+      color: #B5D19C;
+    }
+
+    .vr-anchor {
+      background-color: var(--accent-warm-bg);
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-warm);
+      border-radius: 0.875rem;
+    }
+
+    /* Gentle Cloze Recall Blur Pill */
+    .cloze-active .cloze-item {
+      filter: blur(5px);
+      background-color: var(--accent-soft);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 0.375rem;
+      transition: all 0.25s ease;
+      padding: 0.05rem 0.35rem;
+    }
+    .cloze-active .cloze-item.revealed,
+    .cloze-active .cloze-item:hover {
+      filter: blur(0);
+      background-color: var(--accent-warm-bg);
+      color: var(--accent-warm);
+    }
+
+    /* 3D Flashcard Flip Animation */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Calm Notion-Style Code Viewer (Soft Stone / Nord Slate instead of harsh black box) */
+    .jcl-pre-wrapper {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+    .jcl-pre-wrapper pre {
+      color: var(--code-text) !important;
+    }
+    .jcl-ruler {
+      color: var(--text-secondary);
+      background-color: var(--code-header);
+      border-bottom: 1px solid var(--border-subtle);
+      user-select: none;
+      font-size: 11.5px;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+
+    /* Accordion safety: never clip expanded note content.
+       The original article-level overflow-hidden could truncate long dropdown bodies
+       on mobile/narrow viewports and when nested content establishes a larger box. */
+    #module-notes .note-chunk {
+      overflow: visible !important;
+    }
+    #module-notes .note-chunk > button {
+      border-top-left-radius: 1rem;
+      border-top-right-radius: 1rem;
+    }
+    #module-notes .note-chunk > div[id^="chunk-"] {
+      min-width: 0;
+      width: 100%;
+      overflow: visible;
+    }
+    #module-notes .note-chunk .grid > * {
+      min-width: 0;
+    }
+    #module-notes .note-chunk pre {
+      max-width: 100%;
+      white-space: pre;
+    }
+
+    /* Hide scrollbar for clean horizontal pill scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+/* COBOL page uses the same editorial shell as JCL; only content-specific components are scoped below. */
+:root{--bg:var(--bg-primary);--surface:var(--bg-surface);--subtle:var(--bg-subtle);--text:var(--text-primary);--muted:var(--text-secondary);--border:var(--border-subtle);--accent:var(--accent-primary);--soft:var(--accent-soft);--warm:var(--accent-warm);--warmbg:var(--accent-warm-bg);--code:var(--code-bg);--shadow:0 6px 28px rgba(35,45,40,.06)}
+html[data-theme="sepia"]{--reading-size:16.5px} html[data-theme="nord"]{--reading-size:16.5px}
+body{overflow-x:hidden}
+.cobol-main{max-width:980px;margin:0 auto}
+.cobol-page{min-width:0}
+.cobol-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0 .2rem}
+.cobol-tabs::-webkit-scrollbar{display:none}
+.cobol-tabs .tab{white-space:nowrap;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-secondary);padding:.6rem .95rem;border-radius:999px;font-size:.72rem;font-weight:800;transition:all .18s ease}
+.cobol-tabs .tab.active{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.cobol-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:1.25rem;padding:1.05rem;box-shadow:0 2px 14px rgba(0,0,0,.025)}
+.cobol-section-head{display:flex;justify-content:space-between;align-items:end;gap:.75rem;margin-bottom:.8rem}
+.cobol-section-head h2{margin:0;font-size:1.15rem;font-weight:700}
+.cobol-section-head p{margin:0;color:var(--text-secondary);font-size:.72rem}
+.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.module{min-height:76px;border:1px solid var(--border-subtle);background:var(--bg-surface);border-radius:.9rem;padding:.7rem;text-align:left;color:var(--text-primary)}
+.module.active{border-color:var(--accent-primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 12%,transparent)}
+.module .num{font:700 .62rem 'Fira Code';color:var(--accent-primary)}
+.module b{display:block;font-size:.78rem;margin-top:.2rem}
+.module small{color:var(--text-secondary);font-size:.62rem}
+.note{margin-top:1rem}
+.note h3{font-size:1.05rem;margin:0 0 .5rem}
+.note p,.note li{font-size:.78rem}
+.note ul{padding-left:1.25rem}
+.callout{background:var(--accent-warm-bg);border-left:3px solid var(--accent-warm);padding:.7rem .8rem;border-radius:0 .75rem .75rem 0;font-size:.72rem;margin:.75rem 0}
+.practicebar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.seg{display:flex;gap:.25rem;background:var(--bg-subtle);padding:.25rem;border-radius:.7rem}
+.seg button{border:0;background:transparent;color:var(--text-secondary);padding:.4rem .65rem;border-radius:.55rem;font-size:.68rem;font-weight:800}
+.seg .active{background:var(--bg-surface);color:var(--accent-primary);box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.flash{min-height:260px;display:grid;place-items:center;text-align:center;padding:1.4rem .5rem}
+.question{font-size:clamp(1.05rem,3vw,1.45rem);font-weight:800;max-width:720px;margin:.9rem auto}
+.answer{max-width:760px;text-align:left;background:var(--bg-subtle);padding:.9rem;border-radius:.9rem;font-size:.78rem}
+.btns{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap}
+.btn{border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:.5rem .7rem;border-radius:.7rem;font-size:.68rem;font-weight:800}
+.btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.btn.warm{background:var(--accent-warm-bg);color:var(--accent-warm)}
+.progress{height:6px;background:var(--bg-subtle);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent-primary)}
+.option{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;align-items:center;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:.7rem;border-radius:.8rem;margin:.4rem 0;font-size:.78rem}
+.choice{width:27px;height:27px;border-radius:50%;background:var(--bg-subtle);display:grid;place-items:center;font:700 .68rem 'Fira Code'}
+.option.correct{background:#d9f3e6!important;border-color:#79c9a7!important;color:#245c4b}.option.wrong{background:#f9dfdf!important;border-color:#e5a1a1!important;color:#7d3434}
+.explain{background:var(--accent-soft);padding:.75rem;border-radius:.8rem;font-size:.72rem;margin-top:.6rem}
+.scenario{border-top:1px solid var(--border-subtle);padding:1rem 0}.scenario:first-child{border-top:0}.scenario h3{font-size:.9rem;margin:.3rem 0}.scenario p{font-size:.72rem;color:var(--text-secondary)}
+.search{width:100%;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:.65rem .75rem;border-radius:.75rem;outline:none}.search:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-primary) 12%,transparent)}
+.diag{overflow:auto}.diag table{width:100%;min-width:680px;border-collapse:collapse;font-size:.68rem}.diag th,.diag td{border-bottom:1px solid var(--border-subtle);padding:.55rem;text-align:left;vertical-align:top}.diag th{font-size:.58rem;color:var(--text-secondary);text-transform:uppercase}
+.settings{position:fixed;right:14px;top:60px;z-index:80;width:min(290px,calc(100vw - 28px));background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:1rem;padding:.85rem;box-shadow:0 15px 45px rgba(0,0,0,.18)}
+.settings label{display:block;color:var(--text-secondary);font-size:.62rem;margin:.6rem 0 .25rem}.settings select{width:100%;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:.45rem;border-radius:.6rem}
+.hidden{display:none!important}
+.cobol-bottom{display:none}
+@media(max-width:767px){.module-grid{grid-template-columns:1fr}.cobol-card{padding:.9rem}.cobol-section-head{align-items:flex-start}.cobol-bottom{display:block}.cobol-main{width:100%}}
 </style>
 </head>
-<body>
-<header class="header"><div class="wrap header-inner"><div class="brand"><div class="mark">COB</div><div><b>COBOL Mastery</b><small>Mainframe study & revision</small></div></div><div class="actions"><button class="icon" id="searchBtn" aria-label="Search">⌕</button><button class="icon" id="settingsBtn" aria-label="Settings">⚙</button></div></div></header>
-<div id="settings" class="settings hidden"><b style="font-size:13px">Reading settings</b><label>Theme</label><select id="theme"><option value="sage">Sage</option><option value="sepia">Sepia</option><option value="nord">Nord</option></select><label>Font</label><select id="font"><option value="sans">Sans</option><option value="serif">Serif</option><option value="lexend">Lexend</option></select></div>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">COBOL · z/OS · Enterprise Batch</div><h1>Learn COBOL the way you work on a mainframe.</h1><p>A mobile-first study app for COBOL developers: syntax, data layouts, files, tables, DB2, CICS, abends, production debugging and modernization.</p><div class="kpis"><div class="kpi"><strong>12</strong><span>Modules</span></div><div class="kpi"><strong>45</strong><span>Flashcards</span></div><div class="kpi"><strong>60</strong><span>MCQs</span></div><div class="kpi"><strong>23+</strong><span>Diagnostics</span></div></div></section>
-<div id="searchBox" class="hidden" style="margin-bottom:8px"><input id="globalSearch" class="search" placeholder="Search COBOL topics, cards, scenarios or abends…"></div>
-<nav class="tabs"><button class="tab active" data-tab="notes">Notes</button><button class="tab" data-tab="practice">Practice</button><button class="tab" data-tab="scenarios">Production</button><button class="tab" data-tab="diagnostics">Diagnostics</button></nav>
-<section id="notes" class="page"><div class="card"><div class="section-head"><div><h2>COBOL curriculum</h2><p>Core foundations → senior production skills</p></div></div><div id="modules" class="module-grid"></div></div><div id="noteContent" class="stream"></div></section>
-<section id="practice" class="page hidden"><div class="card"><div class="practicebar"><div><b>Practice lab</b><div style="font-size:10px;color:var(--muted)">Spaced-repetition flashcards + interview MCQs</div></div><div class="seg"><button id="flashMode" class="active">Flashcards</button><button id="mcqMode">MCQ</button></div></div><div id="flashPanel"></div><div id="mcqPanel" class="hidden"></div></div></section>
-<section id="scenarios" class="page hidden"><div class="card"><div class="section-head"><div><h2>Production scenarios</h2><p>Interview + live-support thinking</p></div></div><input id="scenarioSearch" class="search" placeholder="Filter scenarios…"><div id="scenarioList"></div></div></section>
-<section id="diagnostics" class="page hidden"><div class="card"><div class="section-head"><div><h2>Diagnostics matrix</h2><p>Compile, runtime, DB2, CICS and LE failures</p></div></div><input id="diagSearch" class="search" placeholder="Search S0C7, SQLCODE, CICS, cause…"><div class="diag" style="margin-top:10px"><table><thead><tr><th>Code</th><th>Meaning</th><th>Typical cause</th><th>First checks</th></tr></thead><tbody id="diagBody"></tbody></table></div></div></section>
+<body class="bg-paper-bg text-paper-text min-h-screen pb-28 md:pb-16 selection:bg-emerald-200/60">
+<header class="sticky top-0 z-40 bg-paper-bg/95 backdrop-blur-md border-b border-paper-border transition-colors">
+<div class="app-header-inner mx-auto px-4 sm:px-6 py-3">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-2xl flex items-center justify-center font-mono font-semibold text-sm shrink-0" style="background-color:var(--accent-soft);color:var(--accent-primary);">COB</div>
+<div class="truncate"><div class="flex items-center gap-2.5"><h1 class="font-heading font-bold text-base sm:text-lg tracking-tight truncate">COBOL Mastery</h1><span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color:var(--accent-soft);color:var(--accent-primary);">Calm Editorial Edition</span></div><p class="text-xs text-paper-muted hidden sm:block">Focused COBOL revision for mainframe interviews & production support</p></div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-paper-border bg-paper-subtle text-paper-text hover:opacity-80 transition text-[11px] font-bold" title="Switch to JCL review">JCL <span aria-hidden="true">→</span></a>
+<button aria-label="Toggle Global Search" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="searchBtn" title="Search COBOL topics"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button aria-label="Reading & Theme Settings" class="p-2 rounded-full bg-paper-subtle border border-paper-border text-paper-text hover:opacity-80 transition cursor-pointer" id="settingsBtn" title="Reading & Theme Settings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317a1.724 1.724 0 0 1 2.573 1.066 1.724 1.724 0 0 1 2.37 2.37 1.724 1.724 0 0 1 1.066 2.573 1.724 1.724 0 0 1 0 2.37 1.724 1.724 0 0 1-2.37 1.066 1.724 1.724 0 0 1-1.066 2.573 1.724 1.724 0 0 1-2.37 0 1.724 1.724 0 0 1-1.066-2.573 1.724 1.724 0 0 1 0-2.37 1.724 1.724 0 0 1 1.066-2.573z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path></svg></button>
+</div></div></div></header>
+<div id="settings" class="settings hidden"><b style="font-size:13px">Reading settings</b><label>Theme</label><select id="theme"><option value="sage">🌿 Sage</option><option value="sepia">📖 Sepia</option><option value="nord">🌙 Nord Dusk</option></select><label>Font</label><select id="font"><option value="sans">Jakarta Sans</option><option value="serif">Literata</option><option value="lexend">Lexend</option></select></div>
+<main class="editorial-stream px-4 sm:px-6 pt-5 space-y-6 cobol-main">
+<div class="cobol-tabs" role="tablist" aria-label="COBOL sections">
+<button class="tab active" data-tab="notes">Notes</button><button class="tab" data-tab="practice">Practice</button><button class="tab" data-tab="scenarios">Production</button><button class="tab" data-tab="diagnostics">Diagnostics</button>
+</div>
+<section id="notes" class="page cobol-page"><div class="cobol-card"><div class="cobol-section-head"><div><h2>COBOL curriculum</h2><p>Core foundations → senior production skills</p></div></div><div id="modules" class="module-grid"></div></div><div id="noteContent" class="stream"></div></section>
+<section id="practice" class="page hidden cobol-page"><div class="cobol-card"><div class="practicebar"><div><b>Practice lab</b><div style="font-size:10px;color:var(--muted)">Spaced-repetition flashcards + interview MCQs</div></div><div class="seg"><button id="flashMode" class="active">Flashcards</button><button id="mcqMode">MCQ</button></div></div><div id="flashPanel"></div><div id="mcqPanel" class="hidden"></div></div></section>
+<section id="scenarios" class="page hidden cobol-page"><div class="cobol-card"><div class="cobol-section-head"><div><h2>Production scenarios</h2><p>Interview + live-support thinking</p></div></div><input id="scenarioSearch" class="search" placeholder="Filter scenarios…"><div id="scenarioList"></div></div></section>
+<section id="diagnostics" class="page hidden cobol-page"><div class="cobol-card"><div class="cobol-section-head"><div><h2>Diagnostics matrix</h2><p>Compile, runtime, DB2, CICS and LE failures</p></div></div><input id="diagSearch" class="search" placeholder="Search S0C7, SQLCODE, CICS, cause…"><div class="diag" style="margin-top:10px"><table><thead><tr><th>Code</th><th>Meaning</th><th>Typical cause</th><th>First checks</th></tr></thead><tbody id="diagBody"></tbody></table></div></div></section>
 <div class="footer">COBOL Mastery · static GitHub Pages · optimized for mobile</div>
 </main>
-<nav class="bottom"><button data-tab="notes" class="active">📚<br>Notes</button><button data-tab="practice">🧠<br>Practice</button><button data-tab="scenarios">🛠<br>Production</button><button data-tab="diagnostics">⚠<br>Diagnostics</button></nav>
+<nav aria-label="COBOL Mobile Navigation" class="cobol-bottom fixed bottom-0 inset-x-0 z-40 bg-paper-surface/95 backdrop-blur-md border-t border-paper-border shadow-lg"><div class="grid grid-cols-4 items-stretch w-full px-1 py-1.5 gap-0"><button class="mobile-nav-btn min-w-0 w-full h-12 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] leading-tight font-semibold transition cursor-pointer" data-tab="notes"><span class="h-5 w-6 flex items-center justify-center text-base leading-none" aria-hidden="true">📖</span><span class="block w-full truncate text-center">Notes</span></button><button class="mobile-nav-btn min-w-0 w-full h-12 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] leading-tight font-semibold transition cursor-pointer" data-tab="practice"><span class="h-5 w-6 flex items-center justify-center text-base leading-none" aria-hidden="true">🧠</span><span class="block w-full truncate text-center">Practice</span></button><button class="mobile-nav-btn min-w-0 w-full h-12 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] leading-tight font-semibold transition cursor-pointer" data-tab="scenarios"><span class="h-5 w-6 flex items-center justify-center text-base leading-none" aria-hidden="true">🛠️</span><span class="block w-full truncate text-center">Production</span></button><button class="mobile-nav-btn min-w-0 w-full h-12 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] leading-tight font-semibold transition cursor-pointer" data-tab="diagnostics"><span class="h-5 w-6 flex items-center justify-center text-base leading-none" aria-hidden="true">🚨</span><span class="block w-full truncate text-center">Diagnostics</span></button></div></nav>
 <script>
 const M=[['COBOL foundations & program structure','Divisions, paragraphs, sections, compile model'],['Data Division & data description','PIC, USAGE, VALUE, REDEFINES, 88 levels'],['Procedure Division & control flow','MOVE, arithmetic, IF, EVALUATE, PERFORM'],['Files & sequential I/O','FD, SELECT, OPEN, READ, WRITE, status codes'],['Tables, OCCURS & indexes','Subscripts, indexes, SEARCH, SEARCH ALL, ODO'],['Strings, references & intrinsic functions','STRING, UNSTRING, INSPECT, reference modification'],['Subprograms, linkage & parameter passing','CALL, USING, LINKAGE, BY REFERENCE/VALUE/CONTENT'],['Compiler, storage & runtime behavior','Compile listings, LE, storage and execution'],['DB2 embedded SQL in COBOL','SQLCA, cursors, COMMIT, error handling'],['CICS COBOL fundamentals','EXEC CICS, LINK/XCTL, COMMAREA, channels'],['Production debugging & performance','Abends, dumps, data issues, batch tuning'],['Senior COBOL patterns & modernization','Interfaces, regression, copybooks, modernization']];
 const N=[
