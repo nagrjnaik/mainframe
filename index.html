@@ -463,15 +463,15 @@
 <div class="truncate">
 <div class="flex items-center gap-2.5">
 <h1 class="font-heading font-bold text-base sm:text-lg tracking-tight truncate">JCL review</h1>
-<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color: var(--accent-soft); color: var(--accent-primary);">
-                Calm Editorial Edition
-              </span>
+<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background-color: var(--accent-soft); color: var(--accent-primary);">Calm Editorial Edition</span>
 </div>
 <p class="text-xs text-paper-muted hidden sm:block">
               Focused revision for 4–6 year mainframe interviews
             </p>
 </div>
 </div>
+<!-- JCL / COBOL switch -->
+<a href="./cobol.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-paper-border bg-paper-subtle text-paper-text hover:opacity-80 transition text-[11px] font-bold shrink-0" title="Switch to COBOL Mastery">COBOL <span aria-hidden="true">→</span></a>
 <!-- Right Controls: Pomodoro, Search & Settings Gear Icon Popover -->
 <div class="flex items-center gap-2 shrink-0 relative">
 <!-- 25-Min Pomodoro Study Timer -->
@@ -635,7 +635,7 @@
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div>
 <h2 class="font-heading font-bold text-lg sm:text-xl flex items-center gap-2">
-<span>12-Module JCL Review</span>
+<span>JCL Review</span>
 </h2>
 </div>
 <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1303,7 +1303,7 @@
 //STEP03 EXEC PGM=LOAD2</pre></div></div></details></div></article>
 </section>
 <!-- =====================================================================
-         CASES SUBSECTION: 5-QUESTION LIVE MOCK PRACTICE
+         CASES SUBSECTION: LIVE MOCK PRACTICE
          ===================================================================== -->
 
 <!-- =====================================================================
@@ -1545,7 +1545,7 @@
 </div>
 </section>
 <!-- =====================================================================
-         MODULE 3: ACTIVE RECALL FLASHCARDS (45 SENIOR CARDS + SRS)
+         MODULE 3: ACTIVE RECALL FLASHCARDS
          ===================================================================== -->
 <section class="study-module hidden space-y-5" id="module-flashcards"><!-- Flashcard / MCQ workspace switch: only one practice surface is visible at a time. -->
 <div class="practice-mode-switch relative w-full" id="practiceModeControl">
@@ -1572,7 +1572,7 @@
 <div class="bg-paper-surface dark:bg-terminal-surface border border-paper-border dark:border-terminal-border rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div>
-<h2 class="font-heading font-bold text-lg sm:text-xl">Spaced Repetition Active Recall Deck (45 Senior Cards)</h2>
+<h2 class="font-heading font-bold text-lg sm:text-xl">Spaced Repetition Active Recall Deck</h2>
 <p class="text-xs sm:text-sm text-paper-muted dark:text-terminal-muted">
               Tap card or press <kbd class="px-1.5 py-0.5 rounded bg-paper-subtle dark:bg-slate-800 border border-paper-border dark:border-slate-700 font-mono text-xs">Space</kbd> to flip. Rate confidence (<kbd class="font-mono text-xs">1</kbd> Again, <kbd class="font-mono text-xs">2</kbd> Good, <kbd class="font-mono text-xs">3</kbd> Mastered). Saved automatically.
             </p>
@@ -1602,7 +1602,7 @@
 <!-- Topic & Confidence Filter Pills -->
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="fcCategoryPills">
-<button class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer" data-cat="ALL" onclick="filterFlashcards('ALL')">All Topics (45)</button>
+<button class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer" data-cat="ALL" onclick="filterFlashcards('ALL')">All Topics</button>
 <button class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer" data-cat="Core &amp; EXEC/DD" onclick="filterFlashcards('Core &amp; EXEC/DD')">Core &amp; EXEC/DD</button>
 <button class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer" data-cat="GDGs &amp; PROCs" onclick="filterFlashcards('GDGs &amp; PROCs')">GDGs &amp; PROCs</button>
 <button class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer" data-cat="DB2 &amp; Utilities" onclick="filterFlashcards('DB2 &amp; Utilities')">DB2 &amp; Utilities</button>
@@ -1687,7 +1687,7 @@
 <div id="mcqWorkspace" class="hidden" aria-hidden="true">
 <div class="mt-4 bg-paper-surface dark:bg-terminal-surface border border-paper-border dark:border-terminal-border rounded-2xl p-4 sm:p-5 shadow-2xs" id="verifiedMcqPanel">
 <div class="flex flex-wrap items-center justify-between gap-3">
-<div><div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-8 h-8 rounded-xl" style="background:var(--accent-soft);color:var(--accent-primary);">✓</span><h2 class="font-heading font-bold text-lg">60+ Verified JCL MCQs</h2></div><p class="text-xs text-paper-muted dark:text-terminal-muted mt-1">Detailed practice with explanations and IBM-oriented source traceability.</p></div>
+<div><div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-8 h-8 rounded-xl" style="background:var(--accent-soft);color:var(--accent-primary);">✓</span><h2 class="font-heading font-bold text-lg">JCL MCQs</h2></div><p class="text-xs text-paper-muted dark:text-terminal-muted mt-1">Detailed practice with explanations and IBM-oriented source traceability.</p></div>
 <div class="flex items-center gap-2 text-xs font-semibold"><span id="mcqNumber">Question 1 of 69</span><span class="flex items-center gap-1.5"><span class="px-2 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300" id="mcqCorrect">Correct 0</span><span class="px-2 py-1 rounded-full font-bold bg-paper-subtle dark:bg-slate-800" id="mcqAttempted">Attempted 0</span></span></div>
 </div>
 <div class="mt-4 pt-4 border-t border-paper-border dark:border-terminal-border">
@@ -1723,7 +1723,7 @@
 <span class="text-xs text-paper-muted">5 live prompts + 2 STAR war stories</span>
 </div>
 <h2 class="font-heading font-bold text-xl sm:text-2xl">
-          5-Question Mock
+          Live Mock
         </h2>
 <p class="text-sm text-paper-muted leading-relaxed">
           Knowing JCL syntax gets you 90% of the way. The panel tests how you write control cards from a blank screen, connect JCL to COBOL &amp; DB2 boundaries, and narrate real production rescues. Draft your thoughts in the calm scratchpad below each prompt before revealing the senior model answer.
@@ -3519,7 +3519,7 @@
         activeFlashcards = [...FLASHCARDS_DATA];
         currentFcCategory = 'ALL';
         currentFcStatus = 'ALL_STATUS';
-        showToast('No cards matched both filters; showing all 45 cards.');
+        showToast('No cards matched both filters; showing all cards.');
       }
 
       currentCardIndex = 0;
