@@ -7120,7 +7120,8 @@ const FLASHCARDS = [
       if (logoEl) logoEl.textContent = track === 'jcl' ? '//' : '*>';
       if (titleEl) titleEl.textContent = track === 'jcl' ? 'JCL review' : 'COBOL review';
       var trackSwitchBtn = document.getElementById('trackSwitchBtn');
-      if (switchLbl) switchLbl.textContent = track.toUpperCase();
+      // Keep the existing behavior: show the destination track on the switch.
+      if (switchLbl) switchLbl.textContent = track === 'jcl' ? 'COBOL' : 'JCL';
       if (trackSwitchBtn) {
         trackSwitchBtn.classList.toggle('cobol-active', track === 'cobol');
         trackSwitchBtn.setAttribute('aria-pressed', String(track === 'cobol'));
@@ -8295,7 +8296,14 @@ const FLASHCARDS = [
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function (error) {
+        navigator.serviceWorker.register('./sw.js').then(function (registration) {
+          // Check for a new worker immediately so installed PWAs receive published UI updates.
+          if (registration && typeof registration.update === 'function') {
+            registration.update().catch(function (error) {
+              console.warn('Service worker update check failed:', error);
+            });
+          }
+        }).catch(function (error) {
           console.warn('Service worker registration failed:', error);
         });
       });
