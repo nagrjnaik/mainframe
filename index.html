@@ -8032,26 +8032,87 @@ const FLASHCARDS = [
 
       if (shareAppBtn) {
         shareAppBtn.addEventListener('click', async function () {
-          var shareUrl = new URL('./', window.location.href).href;
-          var shareData = {
-            title: 'JCL & COBOL Review',
-            text: 'Explore the JCL and COBOL review handbook.',
-            url: shareUrl
-          };
-          if (navigator.share) {
+          var longUrl = new URL('./', window.location.href).href;
+          var shareUrl = longUrl;
+          var cacheKey = 'mainframe_review_short_url_v1';
+          var originalLabel = shareAppBtn.textContent;
+          shareAppBtn.disabled = true;
+          shareAppBtn.textContent = 'Creating…';
+
+          try {
+            // Reuse the permanent short link instead of creating a new one each time.
             try {
-              await navigator.share(shareData);
-            } catch (error) {
-              if (error && error.name !== 'AbortError') {
-                fallbackCopy(shareUrl, function () {
-                  showToast('🔗 App link copied. Share it with anyone.');
-                });
+              var cached = localStorage.getItem(cacheKey);
+              if (cached) {
+                var parsed = JSON.parse(cached);
+                if (parsed && parsed.longUrl === longUrl && parsed.shortUrl) {
+                  shareUrl = parsed.shortUrl;
+                }
               }
+            } catch (cacheError) {}
+
+            if (shareUrl === longUrl) {
+              var apiUrl = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(longUrl);
+              var response = await fetch(apiUrl);
+              if (!response.ok) throw new Error('Short-link service returned ' + response.status);
+              var result = await response.json();
+              if (result.errorcode || !result.shorturl) {
+                throw new Error(result.errormessage || 'Could not create a short link.');
+              }
+              shareUrl = result.shorturl;
+              try {
+                localStorage.setItem(cacheKey, JSON.stringify({
+                  longUrl: longUrl,
+                  shortUrl: shareUrl
+                }));
+              } catch (cacheError) {}
             }
-          } else {
-            fallbackCopy(shareUrl, function () {
-              showToast('🔗 App link copied. Share it with anyone.');
-            });
+
+            var shareData = {
+              title: 'JCL & COBOL Review',
+              text: 'Explore the JCL and COBOL review handbook.',
+              url: shareUrl
+            };
+
+            if (navigator.share) {
+              try {
+                await navigator.share(shareData);
+              } catch (error) {
+                if (error && error.name !== 'AbortError') {
+                  fallbackCopy(shareUrl, function () {
+                    showToast('🔗 Short link copied. Share it with anyone.');
+                  });
+                }
+              }
+            } else {
+              fallbackCopy(shareUrl, function () {
+                showToast('🔗 Short link copied. Share it with anyone.');
+              });
+            }
+          } catch (error) {
+            console.warn('URL shortening failed; using the original app link:', error);
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: 'JCL & COBOL Review',
+                  text: 'Explore the JCL and COBOL review handbook.',
+                  url: longUrl
+                });
+              } catch (shareError) {
+                if (shareError && shareError.name !== 'AbortError') {
+                  fallbackCopy(longUrl, function () {
+                    showToast('Shortener unavailable. Original app link copied.');
+                  });
+                }
+              }
+            } else {
+              fallbackCopy(longUrl, function () {
+                showToast('Shortener unavailable. Original app link copied.');
+              });
+            }
+          } finally {
+            shareAppBtn.disabled = false;
+            shareAppBtn.textContent = originalLabel;
           }
         });
       }
