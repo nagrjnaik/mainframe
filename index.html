@@ -1657,7 +1657,9 @@
     .srs-answer-text { width: 100%; font-size: 0.84rem !important; color: var(--text-primary); background: var(--bg-card); border: 0.5px solid var(--accent-blue-border); padding: 0.72rem 0.85rem !important; border-radius: 0.82rem; line-height: 1.46 !important; font-weight: 600; text-align: left; }
     .srs-stage-foot { flex-shrink: 0; text-align: center; font-size: 0.72rem !important; color: var(--text-muted); }
     .srs-controls-dock { display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.1rem; }
-    .srs-nav-row { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 0.48rem; }
+    .srs-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0 0.25rem; }
+    .srs-nav-row .mcq-icon-nav-btn { width: 38px; height: 38px; }
+    .srs-flip-control { min-width: 112px; flex: 0 1 145px; }
 
     .srs-nav-btn {
       padding: 0.58rem 0.5rem !important;
@@ -4437,9 +4439,13 @@
         <!-- Locked Bottom Controls Housing (Prev / Flip / Next) -->
         <div class="srs-controls-dock">
           <div class="srs-nav-row">
-            <button type="button" class="srs-nav-btn" onclick="stepFlashcard(-1)">← Previous</button>
-            <button type="button" class="srs-nav-btn primary" onclick="flipActiveFlashcard()">Flip Card</button>
-            <button type="button" class="srs-nav-btn" onclick="stepFlashcard(1)">Next →</button>
+            <button type="button" class="mcq-icon-nav-btn" onclick="stepFlashcard(-1)" title="Previous Card" aria-label="Previous Card">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="srs-nav-btn primary srs-flip-control" onclick="flipActiveFlashcard()">Flip Card</button>
+            <button type="button" class="mcq-icon-nav-btn primary" onclick="stepFlashcard(1)" title="Next Card" aria-label="Next Card">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
         </div>
       </section>
