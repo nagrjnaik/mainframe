@@ -10,7 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="JCL &amp; COBOL Review" />
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22JCL%20%26%20COBOL%20Review%22%2C%22short_name%22%3A%22Mainframe%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%23F6F5F0%22%2C%22theme_color%22%3A%22%231E6B52%22%7D" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/mainframe-app-icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/mainframe-app-icon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -5397,15 +5399,9 @@
         <div class="modal-row-between">
           <div>
             <strong style="font-size:0.84rem;">Install as Mobile / Desktop App</strong>
-            <p style="font-size:0.74rem; color:var(--text-secondary);">Add to Android Home Screen or install offline PWA</p>
+            <p style="font-size:0.74rem; color:var(--text-secondary);">Install JCL &amp; COBOL Review directly on this device</p>
           </div>
           <button id="installAppBtn" class="install-app-btn" type="button">📲 Install App</button>
-        </div>
-        <div id="installGuideBox" class="install-guide-box">
-          <strong>How to Install on Android / iOS / Desktop:</strong><br>
-          • <strong>Android Chrome:</strong> Tap the browser menu (<strong>⋮</strong>) at the top-right and select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.<br>
-          • <strong>iOS Safari:</strong> Tap the <strong>Share</strong> icon and choose <strong>"Add to Home Screen"</strong>.<br>
-          • <strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.
         </div>
         <div class="modal-row-between">
           <div>
@@ -8852,35 +8848,59 @@ const FLASHCARDS = [
         applyTheme(isDark ? 'sage' : 'nord');
       });
 
-      // PWA Install as App Handler
+      // Native PWA installation prompt (Android / supported desktop browsers)
       var deferredInstallPrompt = null;
       var installAppBtn = document.getElementById('installAppBtn');
-      var installGuideBox = document.getElementById('installGuideBox');
+      var isInstalledApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      function markAppInstalled() {
+        isInstalledApp = true;
+        if (installAppBtn) {
+          installAppBtn.textContent = '✓ App Installed';
+          installAppBtn.disabled = true;
+          installAppBtn.setAttribute('aria-label', 'App already installed');
+        }
+      }
+
+      if (isInstalledApp) markAppInstalled();
 
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredInstallPrompt = e;
+        if (installAppBtn && !isInstalledApp) {
+          installAppBtn.disabled = false;
+          installAppBtn.textContent = '📲 Install App';
+        }
       });
 
       window.addEventListener('appinstalled', function () {
         deferredInstallPrompt = null;
-        if (installAppBtn) installAppBtn.textContent = '✓ App Installed';
-        showToast('📲 JCL & COBOL Review installed on your device!');
+        markAppInstalled();
+        showToast('🎉 JCL & COBOL Review is installed!');
       });
 
       if (installAppBtn) {
-        installAppBtn.addEventListener('click', function () {
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            deferredInstallPrompt.userChoice.then(function (choiceResult) {
-              if (choiceResult.outcome === 'accepted') {
-                showToast('📲 Installing JCL & COBOL Review app...');
-              }
-              deferredInstallPrompt = null;
-            });
-          } else {
-            var isShown = installGuideBox ? installGuideBox.classList.toggle('open') : false;
-            showToast(isShown ? '📲 Follow the quick browser step below to install to your Home Screen.' : '📲 Tap browser menu (⋮) → Add to Home screen.');
+        installAppBtn.addEventListener('click', async function () {
+          if (isInstalledApp) {
+            showToast('JCL & COBOL Review is already installed.');
+            return;
+          }
+          if (!deferredInstallPrompt) {
+            showToast('One-tap installation is not available in this browser yet. Open this site in Chrome on Android or a supported desktop browser.');
+            return;
+          }
+          var promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          try {
+            await promptEvent.prompt();
+            var choiceResult = await promptEvent.userChoice;
+            if (choiceResult.outcome === 'accepted') {
+              showToast('📲 Installing JCL & COBOL Review...');
+            } else {
+              showToast('Installation cancelled.');
+            }
+          } catch (error) {
+            showToast('Could not start installation. Please try again in your browser.');
           }
         });
       }
@@ -9179,6 +9199,17 @@ const FLASHCARDS = [
 
       var el = document.getElementById('labDclgenOut');
       if (el) el.textContent = out.join('\n');
+    }
+  </script>
+
+  <script>
+    // Register the offline app shell for installable PWA support.
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (error) {
+          console.warn('Service worker registration failed:', error);
+        });
+      });
     }
   </script>
 </body>
