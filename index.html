@@ -380,52 +380,51 @@
       flex-shrink: 0;
     }
 
-    .track-switch-pill {
-      min-width: 6.2rem;
-      height: 2.18rem;
-      padding: 0 0.55rem 0 0.78rem;
-      border: 0.5px solid var(--border-color);
-      border-radius: 999px;
-      background: var(--bg-subcard);
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
+    /* Mutually-exclusive subject selector: compact, accessible segmented control */
+    .track-switch-segmented {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      white-space: nowrap;
-      transition: transform 0.14s var(--spring-ease), background-color 0.18s ease, border-color 0.18s ease;
-    }
-    .track-switch-pill:active { transform: scale(0.94); }
-    .track-switch-track {
-      width: 38px;
-      height: 22px;
+      gap: 3px;
+      min-width: 116px;
+      height: 2.35rem;
+      padding: 3px;
+      border: 1px solid var(--border-color);
       border-radius: 999px;
       background: var(--bg-grouped);
-      padding: 2px;
-      display: inline-flex;
-      align-items: center;
       flex-shrink: 0;
-      transition: background-color 0.2s var(--spring-ease);
+      -webkit-tap-highlight-color: transparent;
     }
-    .track-switch-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-      transition: transform 0.22s var(--spring-ease);
+    .track-option {
+      min-width: 0;
+      height: 100%;
+      padding: 0 0.62rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: 700 0.76rem/1 var(--font-body);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+      touch-action: manipulation;
     }
-    .track-switch-pill.cobol-active {
+    .track-option:active { transform: scale(0.96); }
+    .track-option.active {
+      background: var(--bg-card);
       color: var(--accent-blue);
-      background: var(--accent-blue-soft);
-      border-color: var(--accent-blue-border);
+      box-shadow: 0 1px 4px rgba(20, 35, 60, 0.14), 0 0 0 1px var(--accent-blue-border);
     }
-    .track-switch-pill.cobol-active .track-switch-track { background: var(--accent-success); }
-    .track-switch-pill.cobol-active .track-switch-thumb { transform: translateX(16px); }
+    .track-option:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+      z-index: 1;
+    }
+    @media (max-width: 380px) {
+      .track-switch-segmented { min-width: 104px; height: 2.2rem; }
+      .track-option { padding: 0 0.48rem; font-size: 0.72rem; }
+    }
+
     .expand-control-tile {
       flex-direction: row;
       align-items: center;
@@ -2119,11 +2118,12 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="trackSwitchBtn" class="track-switch-pill" onclick="toggleSubjectTrack()"
-          title="Switch between JCL and COBOL" aria-label="Switch subject track" aria-pressed="false">
-          <span id="trackSwitchLabel">JCL</span>
-          <span class="track-switch-track"><span class="track-switch-thumb"></span></span>
-        </button>
+        <div id="trackSwitchBtn" class="track-switch-segmented" role="group" aria-label="Select review subject">
+          <button type="button" class="track-option active" data-track-option="jcl"
+            onclick="switchSubjectTrack('jcl')" aria-pressed="true">JCL</button>
+          <button type="button" class="track-option" data-track-option="cobol"
+            onclick="switchSubjectTrack('cobol')" aria-pressed="false">COBOL</button>
+        </div>
 
         <button id="searchToggleBtn" class="icon-btn" type="button" title="Search &amp; Filter Modules" aria-label="Toggle Search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -7116,17 +7116,14 @@ const FLASHCARDS = [
       savePref('subject_track', track);
       var logoEl = document.getElementById('brandLogoBadge');
       var titleEl = document.getElementById('brandTitleText');
-      var switchLbl = document.getElementById('trackSwitchLabel');
       if (logoEl) logoEl.textContent = track === 'jcl' ? '//' : '*>';
       if (titleEl) titleEl.textContent = track === 'jcl' ? 'JCL review' : 'COBOL review';
-      var trackSwitchBtn = document.getElementById('trackSwitchBtn');
-      // Keep the existing behavior: show the destination track on the switch.
-      if (switchLbl) switchLbl.textContent = track === 'jcl' ? 'COBOL' : 'JCL';
-      if (trackSwitchBtn) {
-        trackSwitchBtn.classList.toggle('cobol-active', track === 'cobol');
-        trackSwitchBtn.setAttribute('aria-pressed', String(track === 'cobol'));
-        trackSwitchBtn.setAttribute('aria-label', 'Current track: ' + track.toUpperCase() + '. Switch to ' + (track === 'jcl' ? 'COBOL' : 'JCL'));
-      }
+      var trackOptions = document.querySelectorAll('[data-track-option]');
+      Array.prototype.forEach.call(trackOptions, function (option) {
+        var selected = option.getAttribute('data-track-option') === track;
+        option.classList.toggle('active', selected);
+        option.setAttribute('aria-pressed', String(selected));
+      });
       var topCardTitle = document.getElementById('notesTopCardTitle');
       if (topCardTitle) topCardTitle.textContent = track === 'jcl' ? '12-Module JCL Review' : '12-Module COBOL Review';
       var mcqHeadTitle = document.getElementById('mcqHeaderTitleText');
