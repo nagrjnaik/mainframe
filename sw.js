@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mainframe-review-v8';
+const CACHE_NAME = 'mainframe-review-v9';
 const APP_SHELL = [
   './',
   './index.html',
