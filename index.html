@@ -1572,7 +1572,26 @@
     .practice-mode-trigger[aria-expanded="true"] { border-color: var(--accent-blue-border); background: var(--accent-blue-soft); }
     .practice-mode-chevron { flex: 0 0 auto; transition: transform 160ms ease; }
     .practice-mode-trigger[aria-expanded="true"] .practice-mode-chevron { transform: rotate(180deg); }
-    .practice-mode-menu { position: absolute; top: calc(100% + 0.42rem); right: 0; width: 100%; min-width: 155px; padding: 0.3rem; display: flex; flex-direction: column; gap: 0.22rem; border: 1px solid var(--border-strong); border-radius: 0.9rem; background: var(--bg-card); box-shadow: var(--shadow-md); z-index: 30; animation: practiceMenuIn 140ms ease-out; }
+    /* iOS-style floating menu is portalled to body so cards cannot clip or cover it. */
+    .practice-mode-menu {
+      position: fixed;
+      width: max-content;
+      min-width: 155px;
+      padding: 0.32rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+      box-shadow: 0 14px 36px rgba(20, 30, 48, 0.2), 0 2px 8px rgba(20, 30, 48, 0.08);
+      z-index: 99999;
+      animation: practiceMenuIn 150ms cubic-bezier(.2,.8,.2,1);
+      transform-origin: top right;
+    }
     .practice-mode-menu[hidden] { display: none !important; }
     .practice-mode-option { width: 100%; padding: 0.72rem 0.78rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--text-secondary); font: 650 0.86rem/1.2 var(--font-body); text-align: left; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
     .practice-mode-option:hover { background: var(--bg-subcard); color: var(--text-primary); }
@@ -7257,8 +7276,32 @@ const FLASHCARDS = [
     function setPracticeModeMenuOpen(open) {
       var trigger = document.getElementById('practiceModeTrigger');
       var menu = document.getElementById('practiceModeMenu');
-      if (!trigger || !menu) return;
-      menu.hidden = !open;
+      var picker = document.getElementById('practiceModePicker');
+      if (!trigger || !menu || !picker) return;
+
+      if (open) {
+        // Render above the app's card/scroll stacking contexts (native iOS popover behavior).
+        if (menu.parentElement !== document.body) document.body.appendChild(menu);
+        menu.hidden = false;
+        menu.style.position = 'fixed';
+        menu.style.zIndex = '99999';
+        var rect = trigger.getBoundingClientRect();
+        var menuWidth = Math.max(rect.width, 155);
+        var menuHeight = menu.offsetHeight || 112;
+        var viewportWidth = document.documentElement.clientWidth;
+        var viewportHeight = document.documentElement.clientHeight;
+        var left = Math.min(Math.max(12, rect.right - menuWidth), viewportWidth - menuWidth - 12);
+        var top = rect.bottom + 8;
+        if (top + menuHeight > viewportHeight - 16) top = Math.max(12, rect.top - menuHeight - 8);
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+        menu.style.width = Math.min(menuWidth, viewportWidth - 24) + 'px';
+        menu.style.minWidth = '0';
+      } else {
+        menu.hidden = true;
+        menu.removeAttribute('style');
+        if (menu.parentElement !== picker) picker.appendChild(menu);
+      }
       trigger.setAttribute('aria-expanded', String(open));
     }
 
@@ -7291,7 +7334,15 @@ const FLASHCARDS = [
         var option = event.target.closest('[data-mode]');
         if (option) switchPracticeMode(option.getAttribute('data-mode'));
       });
-      document.addEventListener('click', function (event) { if (!picker.contains(event.target)) setPracticeModeMenuOpen(false); });
+      document.addEventListener('click', function (event) {
+        if (!picker.contains(event.target) && !menu.contains(event.target)) setPracticeModeMenuOpen(false);
+      });
+      window.addEventListener('resize', function () {
+        if (!menu.hidden) setPracticeModeMenuOpen(true);
+      }, { passive: true });
+      window.addEventListener('scroll', function () {
+        if (!menu.hidden) setPracticeModeMenuOpen(true);
+      }, { passive: true, capture: true });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && !menu.hidden) { setPracticeModeMenuOpen(false); trigger.focus(); }
       });
