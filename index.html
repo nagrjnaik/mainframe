@@ -339,7 +339,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
 
     .brand-group {
@@ -366,7 +366,7 @@
     }
 
     .brand-name {
-      font-size: 1.12rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.028em;
       color: var(--text-primary);
@@ -386,9 +386,9 @@
       grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: 3px;
-      min-width: 116px;
-      height: 2.35rem;
-      padding: 3px;
+      min-width: 100px;
+      height: 2.18rem;
+      padding: 2px;
       border: 1px solid var(--border-color);
       border-radius: 999px;
       background: var(--bg-grouped);
@@ -398,12 +398,12 @@
     .track-option {
       min-width: 0;
       height: 100%;
-      padding: 0 0.62rem;
+      padding: 0 0.42rem;
       border: 0;
       border-radius: 999px;
       background: transparent;
       color: var(--text-secondary);
-      font: 700 0.76rem/1 var(--font-body);
+      font: 700 0.72rem/1 var(--font-body);
       letter-spacing: 0.01em;
       cursor: pointer;
       transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
@@ -421,8 +421,8 @@
       z-index: 1;
     }
     @media (max-width: 380px) {
-      .track-switch-segmented { min-width: 104px; height: 2.2rem; }
-      .track-option { padding: 0 0.48rem; font-size: 0.72rem; }
+      .track-switch-segmented { min-width: 94px; height: 2.08rem; }
+      .track-option { padding: 0 0.36rem; font-size: 0.68rem; }
     }
 
     .expand-control-tile {
@@ -4618,18 +4618,13 @@
         </div>
         <div class="settings-compact-list">
           <div class="settings-list-row">
-            <span class="settings-row-title">Focus Timer</span>
-            <div class="pomo-pill">
-              <span id="pomoDot" class="pomo-dot"></span>
-              <span id="pomoTime" class="pomo-time">25:00</span>
-              <button id="pomoToggleBtn" class="pomo-btn" type="button">Focus</button>
-              <button id="pomoResetBtn" class="pomo-reset-btn" type="button" title="Reset Timer">↺</button>
-            </div>
+            <span class="settings-row-title">Recall Mode (Blur Keywords)</span>
+            <button id="modalClozeBtn" class="pill-btn" type="button">OFF</button>
           </div>
 
           <div class="settings-list-row">
-            <span class="settings-row-title">Recall Mode (Blur Keywords)</span>
-            <button id="modalClozeBtn" class="pill-btn" type="button">OFF</button>
+            <span class="settings-row-title">Share this app</span>
+            <button id="shareAppBtn" class="install-app-btn" type="button" aria-label="Share app link">↗ Share</button>
           </div>
 
           <div class="settings-list-row">
@@ -8033,6 +8028,33 @@ const FLASHCARDS = [
       var sizeBtns = Array.prototype.slice.call(document.querySelectorAll('.size-btn'));
       var fontSizeIndicator = document.getElementById('fontSizeIndicator');
       var resetProgressBtn = document.getElementById('resetProgressBtn');
+      var shareAppBtn = document.getElementById('shareAppBtn');
+
+      if (shareAppBtn) {
+        shareAppBtn.addEventListener('click', async function () {
+          var shareUrl = new URL('./', window.location.href).href;
+          var shareData = {
+            title: 'JCL & COBOL Review',
+            text: 'Explore the JCL and COBOL review handbook.',
+            url: shareUrl
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+            } catch (error) {
+              if (error && error.name !== 'AbortError') {
+                fallbackCopy(shareUrl, function () {
+                  showToast('🔗 App link copied. Share it with anyone.');
+                });
+              }
+            }
+          } else {
+            fallbackCopy(shareUrl, function () {
+              showToast('🔗 App link copied. Share it with anyone.');
+            });
+          }
+        });
+      }
 
       settingsOpenBtn.addEventListener('click', function () {
         settingsModal.classList.add('open');
