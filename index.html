@@ -1564,18 +1564,21 @@
     }
 
     .practice-selector-label { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
-    .practice-mode-select {
-      min-width: 155px;
-      padding: 0.5rem 0.85rem;
-      border-radius: 0.72rem;
-      border: 0.5px solid var(--border-color);
-      background: var(--bg-subcard);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .practice-mode-picker { position: relative; min-width: 155px; z-index: 5; }
+    .practice-mode-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+    .practice-mode-trigger { width: 100%; min-height: 2.7rem; padding: 0.58rem 0.82rem; display: inline-flex; align-items: center; justify-content: space-between; gap: 0.65rem; border-radius: 0.82rem; border: 1px solid var(--border-color); background: var(--bg-subcard); color: var(--text-primary); font-family: var(--font-body); font-size: 0.86rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease; }
+    .practice-mode-trigger:active { transform: scale(0.985); }
+    .share-app-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; }
+    .practice-mode-trigger[aria-expanded="true"] { border-color: var(--accent-blue-border); background: var(--accent-blue-soft); }
+    .practice-mode-chevron { flex: 0 0 auto; transition: transform 160ms ease; }
+    .practice-mode-trigger[aria-expanded="true"] .practice-mode-chevron { transform: rotate(180deg); }
+    .practice-mode-menu { position: absolute; top: calc(100% + 0.42rem); right: 0; width: 100%; min-width: 155px; padding: 0.3rem; display: flex; flex-direction: column; gap: 0.22rem; border: 1px solid var(--border-strong); border-radius: 0.9rem; background: var(--bg-card); box-shadow: var(--shadow-md); z-index: 30; animation: practiceMenuIn 140ms ease-out; }
+    .practice-mode-menu[hidden] { display: none !important; }
+    .practice-mode-option { width: 100%; padding: 0.72rem 0.78rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--text-secondary); font: 650 0.86rem/1.2 var(--font-body); text-align: left; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+    .practice-mode-option:hover { background: var(--bg-subcard); color: var(--text-primary); }
+    .practice-mode-option.active { background: var(--accent-blue-soft); color: var(--accent-blue); font-weight: 750; }
+    @keyframes practiceMenuIn { from { opacity: 0; transform: translateY(-4px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (max-width: 380px) { .practice-mode-picker, .practice-mode-menu { min-width: 138px; } }
 
     .srs-deck-card { gap: 0.6rem !important; padding: 0.9rem 0.95rem !important; }
     .srs-topic-row { display: flex; align-items: center; gap: 0.38rem; overflow-x: auto; padding-bottom: 0.1rem; scrollbar-width: none; }
@@ -4370,10 +4373,17 @@
       <!-- Top Practice Mode Selector Card -->
       <section class="control-card practice-selector-card">
         <label for="practiceModeSelect" class="practice-selector-label">Practice</label>
-        <select id="practiceModeSelect" class="practice-mode-select" onchange="switchPracticeMode(this.value)">
-          <option value="flashcard">Flash card</option>
-          <option value="mcq">MCQ</option>
-        </select>
+        <div class="practice-mode-picker" id="practiceModePicker">
+          <button type="button" id="practiceModeTrigger" class="practice-mode-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="practiceModeMenu">
+            <span id="practiceModeCurrent">Flash card</span>
+            <svg class="practice-mode-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="practiceModeMenu" class="practice-mode-menu" role="listbox" aria-label="Practice mode" hidden>
+            <button type="button" class="practice-mode-option active" role="option" data-mode="flashcard" aria-selected="true">Flash card</button>
+            <button type="button" class="practice-mode-option" role="option" data-mode="mcq" aria-selected="false">MCQ</button>
+          </div>
+          <select id="practiceModeSelect" class="practice-mode-native" tabindex="-1" aria-hidden="true"><option value="flashcard">Flash card</option><option value="mcq">MCQ</option></select>
+        </div>
       </section>
 
       <!-- SUB-VIEW 3A: FIXED-HOUSING FLASHCARD BLOCK (ZERO LAYOUT SHIFT) -->
@@ -4624,7 +4634,7 @@
 
           <div class="settings-list-row">
             <span class="settings-row-title">Share this app</span>
-            <button id="shareAppBtn" class="install-app-btn" type="button" aria-label="Share app link">↗ Share</button>
+            <button id="shareAppBtn" class="install-app-btn share-app-button" type="button" aria-label="Share app link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg><span>Share</span></button>
           </div>
 
           <div class="settings-list-row">
@@ -7244,15 +7254,48 @@ const FLASHCARDS = [
 
     // Practice Mode Selector (Flash card vs MCQ in Quiz Tab)
     var currentPracticeMode = 'flashcard';
+    function setPracticeModeMenuOpen(open) {
+      var trigger = document.getElementById('practiceModeTrigger');
+      var menu = document.getElementById('practiceModeMenu');
+      if (!trigger || !menu) return;
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    }
+
     function switchPracticeMode(mode) {
+      if (mode !== 'flashcard' && mode !== 'mcq') return;
       currentPracticeMode = mode;
       var sel = document.getElementById('practiceModeSelect');
       if (sel && sel.value !== mode) sel.value = mode;
+      var current = document.getElementById('practiceModeCurrent');
+      if (current) current.textContent = mode === 'flashcard' ? 'Flash card' : 'MCQ';
+      Array.prototype.forEach.call(document.querySelectorAll('.practice-mode-option'), function (option) {
+        var selected = option.getAttribute('data-mode') === mode;
+        option.classList.toggle('active', selected);
+        option.setAttribute('aria-selected', String(selected));
+      });
       var fcPanel = document.getElementById('practiceFlashcardPanel');
       var mcqPanel = document.getElementById('practiceMcqPanel');
       if (fcPanel) fcPanel.style.display = mode === 'flashcard' ? 'flex' : 'none';
       if (mcqPanel) mcqPanel.style.display = mode === 'mcq' ? 'flex' : 'none';
+      setPracticeModeMenuOpen(false);
     }
+
+    (function initPracticeModePicker() {
+      var trigger = document.getElementById('practiceModeTrigger');
+      var menu = document.getElementById('practiceModeMenu');
+      var picker = document.getElementById('practiceModePicker');
+      if (!trigger || !menu || !picker) return;
+      trigger.addEventListener('click', function () { setPracticeModeMenuOpen(menu.hidden); });
+      menu.addEventListener('click', function (event) {
+        var option = event.target.closest('[data-mode]');
+        if (option) switchPracticeMode(option.getAttribute('data-mode'));
+      });
+      document.addEventListener('click', function (event) { if (!picker.contains(event.target)) setPracticeModeMenuOpen(false); });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !menu.hidden) { setPracticeModeMenuOpen(false); trigger.focus(); }
+      });
+    })();
 
     // Quiz Engine Controllers (MCQ View matching 00:16–00:20)
     function getFilteredQuiz() {
@@ -8032,87 +8075,16 @@ const FLASHCARDS = [
 
       if (shareAppBtn) {
         shareAppBtn.addEventListener('click', async function () {
-          var longUrl = new URL('./', window.location.href).href;
-          var shareUrl = longUrl;
-          var cacheKey = 'mainframe_review_short_url_v1';
-          var originalLabel = shareAppBtn.textContent;
-          shareAppBtn.disabled = true;
-          shareAppBtn.textContent = 'Creating…';
-
-          try {
-            // Reuse the permanent short link instead of creating a new one each time.
-            try {
-              var cached = localStorage.getItem(cacheKey);
-              if (cached) {
-                var parsed = JSON.parse(cached);
-                if (parsed && parsed.longUrl === longUrl && parsed.shortUrl) {
-                  shareUrl = parsed.shortUrl;
-                }
-              }
-            } catch (cacheError) {}
-
-            if (shareUrl === longUrl) {
-              var apiUrl = 'https://is.gd/create.php?format=json&url=' + encodeURIComponent(longUrl);
-              var response = await fetch(apiUrl);
-              if (!response.ok) throw new Error('Short-link service returned ' + response.status);
-              var result = await response.json();
-              if (result.errorcode || !result.shorturl) {
-                throw new Error(result.errormessage || 'Could not create a short link.');
-              }
-              shareUrl = result.shorturl;
-              try {
-                localStorage.setItem(cacheKey, JSON.stringify({
-                  longUrl: longUrl,
-                  shortUrl: shareUrl
-                }));
-              } catch (cacheError) {}
+          var shareUrl = new URL('./', window.location.href).href;
+          try { localStorage.removeItem('mainframe_review_short_url_v1'); } catch (error) {}
+          var shareData = { title: 'JCL & COBOL Review', text: 'Explore the JCL and COBOL review handbook.', url: shareUrl };
+          if (navigator.share) {
+            try { await navigator.share(shareData); }
+            catch (error) {
+              if (error && error.name !== 'AbortError') fallbackCopy(shareUrl, function () { showToast('🔗 Original app link copied. Share it with anyone.'); });
             }
-
-            var shareData = {
-              title: 'JCL & COBOL Review',
-              text: 'Explore the JCL and COBOL review handbook.',
-              url: shareUrl
-            };
-
-            if (navigator.share) {
-              try {
-                await navigator.share(shareData);
-              } catch (error) {
-                if (error && error.name !== 'AbortError') {
-                  fallbackCopy(shareUrl, function () {
-                    showToast('🔗 Short link copied. Share it with anyone.');
-                  });
-                }
-              }
-            } else {
-              fallbackCopy(shareUrl, function () {
-                showToast('🔗 Short link copied. Share it with anyone.');
-              });
-            }
-          } catch (error) {
-            console.warn('URL shortening failed; using the original app link:', error);
-            if (navigator.share) {
-              try {
-                await navigator.share({
-                  title: 'JCL & COBOL Review',
-                  text: 'Explore the JCL and COBOL review handbook.',
-                  url: longUrl
-                });
-              } catch (shareError) {
-                if (shareError && shareError.name !== 'AbortError') {
-                  fallbackCopy(longUrl, function () {
-                    showToast('Shortener unavailable. Original app link copied.');
-                  });
-                }
-              }
-            } else {
-              fallbackCopy(longUrl, function () {
-                showToast('Shortener unavailable. Original app link copied.');
-              });
-            }
-          } finally {
-            shareAppBtn.disabled = false;
-            shareAppBtn.textContent = originalLabel;
+          } else {
+            fallbackCopy(shareUrl, function () { showToast('🔗 Original app link copied. Share it with anyone.'); });
           }
         });
       }
